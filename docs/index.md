@@ -1,7 +1,5 @@
 # Documentation
 
-Documentation for Narsil Base.
-
 ## Repository
 
 - [Commands](commands/index.md)

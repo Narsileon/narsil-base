@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('w-full')->merge([
 	    'data-slot' => 'checkboxes-root',
@@ -75,8 +79,8 @@
 									:name="$name . '[]'"
 									:value="$option['value']"
 									aria-label="{{ strip_tags($option['label']) }}"
-									x-effect="checked = values.includes({{ Illuminate\Support\Js::from((string) $option['value']) }})"
-									x-on:click="checked = !checked; toggleValue({{ Illuminate\Support\Js::from((string) $option['value']) }})"
+									x-effect="checked = values.includes({{ Js::from((string) $option['value']) }})"
+									x-on:click="checked = !checked; toggleValue({{ Js::from((string) $option['value']) }})"
 								/>
 								<span>
 									{{ strip_tags($option['label']) }}

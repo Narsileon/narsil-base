@@ -6,8 +6,8 @@ namespace Narsil\Base\Http\Controllers\Users\Configurations;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Narsil\Base\Contracts\Requests\UserConfigurationEditRequest;
 use Narsil\Base\Http\Controllers\RenderController;
 use Narsil\Base\Models\Users\UserConfiguration;
 use Narsil\Base\Services\ModelService;
@@ -19,11 +19,11 @@ class UserConfigurationEditController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param UserConfigurationEditRequest $request
      *
-     * @return JsonResponse|Response
+     * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(UserConfigurationEditRequest $request): View
     {
         return $this->renderBlade('narsil::pages.users.settings');
     }

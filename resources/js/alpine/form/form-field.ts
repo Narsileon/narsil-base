@@ -88,7 +88,7 @@ function setNestedFieldValue(
   }
 }
 
-export default function registerAlpineFormField(alpine: typeof Alpine): void {
+function registerAlpineFormField(alpine: typeof Alpine): void {
   alpine.data("narsilFormField", (config: FormFieldConfig): FormFieldState => ({
     ...config,
     syncLivewire(value: unknown): void {
@@ -112,6 +112,7 @@ export default function registerAlpineFormField(alpine: typeof Alpine): void {
         true,
       );
     },
+
     syncLivewireEvent(event: Event): void {
       const target = event.target;
       let value: unknown;
@@ -187,6 +188,7 @@ export default function registerAlpineFormField(alpine: typeof Alpine): void {
 
       this.syncLivewire(value);
     },
+
     syncLivewireCollection(): void {
       const root = this.$root;
       const field = root?.dataset.livewireField ?? this.livewireField;
@@ -269,3 +271,5 @@ export default function registerAlpineFormField(alpine: typeof Alpine): void {
     },
   }));
 }
+
+export default registerAlpineFormField;

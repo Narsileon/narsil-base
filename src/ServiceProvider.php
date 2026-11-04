@@ -6,19 +6,9 @@ namespace Narsil\Base;
 
 #region USE
 
-use Illuminate\Database\Events\MigrationsEnded;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\View;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
-use Livewire\Livewire;
-use Narsil\Base\Console\Commands\SyncPermissions;
 use Narsil\Base\Contracts\Actions\Roles\ReplicateRole;
 use Narsil\Base\Contracts\Actions\Roles\SyncRolePermissions;
 use Narsil\Base\Contracts\Actions\Users\SyncUserPermissions;
@@ -47,15 +37,38 @@ use Narsil\Base\Contracts\Menus\Home;
 use Narsil\Base\Contracts\Menus\HomeSidebar;
 use Narsil\Base\Contracts\Requests\AiProviderFormRequest;
 use Narsil\Base\Contracts\Requests\AssetFormRequest;
+use Narsil\Base\Contracts\Requests\FetchFormRequest;
+use Narsil\Base\Contracts\Requests\Fortify\ConfirmPasswordRequest;
 use Narsil\Base\Contracts\Requests\Fortify\CreateNewUserFormRequest;
+use Narsil\Base\Contracts\Requests\Fortify\ForgotPasswordRequest;
+use Narsil\Base\Contracts\Requests\Fortify\LoginRequest;
+use Narsil\Base\Contracts\Requests\Fortify\RegisterRequest;
+use Narsil\Base\Contracts\Requests\Fortify\ResetPasswordRequest;
 use Narsil\Base\Contracts\Requests\Fortify\ResetUserPasswordFormRequest;
+use Narsil\Base\Contracts\Requests\Fortify\TwoFactorChallengeRequest;
 use Narsil\Base\Contracts\Requests\Fortify\UpdateUserPasswordFormRequest;
 use Narsil\Base\Contracts\Requests\Fortify\UpdateUserProfileInformationFormRequest;
+use Narsil\Base\Contracts\Requests\Fortify\VerifyEmailRequest;
+use Narsil\Base\Contracts\Requests\HomeRequest;
+use Narsil\Base\Contracts\Requests\ModelCreateRequest;
+use Narsil\Base\Contracts\Requests\ModelDestroyManyRequest;
+use Narsil\Base\Contracts\Requests\ModelDestroyRequest;
+use Narsil\Base\Contracts\Requests\ModelEditRequest;
+use Narsil\Base\Contracts\Requests\ModelFormRequest;
+use Narsil\Base\Contracts\Requests\ModelIndexRequest;
+use Narsil\Base\Contracts\Requests\ModelReplicateManyRequest;
+use Narsil\Base\Contracts\Requests\ModelReplicateRequest;
 use Narsil\Base\Contracts\Requests\PermissionFormRequest;
 use Narsil\Base\Contracts\Requests\RoleFormRequest;
+use Narsil\Base\Contracts\Requests\SessionFormRequest;
+use Narsil\Base\Contracts\Requests\SettingsEditRequest;
 use Narsil\Base\Contracts\Requests\SettingsFormRequest;
+use Narsil\Base\Contracts\Requests\TanStackTableDestroyRequest;
 use Narsil\Base\Contracts\Requests\TanStackTableFormRequest;
+use Narsil\Base\Contracts\Requests\UserBookmarkDestroyRequest;
 use Narsil\Base\Contracts\Requests\UserBookmarkFormRequest;
+use Narsil\Base\Contracts\Requests\UserBookmarkIndexRequest;
+use Narsil\Base\Contracts\Requests\UserConfigurationEditRequest;
 use Narsil\Base\Contracts\Requests\UserConfigurationFormRequest;
 use Narsil\Base\Contracts\Requests\UserFormRequest;
 use Narsil\Base\Contracts\Resources\UserResource;
@@ -65,21 +78,47 @@ use Narsil\Base\Definitions\PermissionDefinition;
 use Narsil\Base\Definitions\RoleDefinition;
 use Narsil\Base\Definitions\SettingDefinition;
 use Narsil\Base\Definitions\UserDefinition;
-use Narsil\Base\Enums\ColorEnum;
-use Narsil\Base\Livewire\InputRelations;
-use Narsil\Base\Livewire\Theme;
-use Narsil\Base\Livewire\UserSettings;
+use Narsil\Base\Enums\LocaleEnum;
+use Narsil\Base\Http\Data\Forms\Inputs\AssetInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\CheckboxInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\DateInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\DatetimeInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\EmailInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\FileInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\IconInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\NumberInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\PasswordInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\RangeInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\RichTextInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\SelectInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\SwitchInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\TableInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\TextareaInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\TextInputData;
+use Narsil\Base\Http\Data\Forms\Inputs\TimeInputData;
 use Narsil\Base\Models\AiProvider;
 use Narsil\Base\Models\Policies\Permission;
 use Narsil\Base\Models\Policies\Role;
 use Narsil\Base\Models\Setting;
 use Narsil\Base\Models\Storages\Asset;
 use Narsil\Base\Models\User;
-use Narsil\Base\Models\Users\UserConfiguration;
+use Narsil\Base\Providers\ActionServiceProvider;
+use Narsil\Base\Providers\CommandServiceProvider;
+use Narsil\Base\Providers\ConfigServiceProvider;
+use Narsil\Base\Providers\FormRequestServiceProvider;
+use Narsil\Base\Providers\FormServiceProvider;
+use Narsil\Base\Providers\FortifyServiceProvider;
+use Narsil\Base\Providers\HorizonServiceProvider;
+use Narsil\Base\Providers\MenuServiceProvider;
+use Narsil\Base\Providers\MiddlewareServiceProvider;
+use Narsil\Base\Providers\MigrationServiceProvider;
+use Narsil\Base\Providers\MorphServiceProvider;
 use Narsil\Base\Providers\PluginServiceProvider;
-use Narsil\Base\Services\LocaleService;
+use Narsil\Base\Providers\ResourceServiceProvider;
+use Narsil\Base\Providers\RouteServiceProvider;
+use Narsil\Base\Providers\TranslationServiceProvider;
+use Narsil\Base\Providers\ViewServiceProvider;
 use Narsil\Base\Services\ModelEventService;
-use Narsil\Base\Services\ModelRouteRegistrar;
 use Narsil\Base\Services\TableRegistry;
 
 #endregion
@@ -93,27 +132,9 @@ class ServiceProvider extends BaseServiceProvider
      */
     public function boot(): void
     {
-        $this->bootMigrations();
-        $this->bootCommands();
-        $this->bootMigrationEvents();
-        $this->bootRoutes();
-        $this->bootTranslations();
-        $this->bootViews();
-        $this->bootLivewireComponents();
+        Model::preventLazyLoading(!App::isProduction());
 
         app(ModelEventService::class)->register();
-
-        Route::middleware([
-            'web',
-            'narsil',
-            'auth',
-            'verified',
-        ])
-            ->prefix('narsil')
-            ->group(function ()
-            {
-                app(ModelRouteRegistrar::class)->register('Narsil\\Base\\');
-            });
     }
 
     /**
@@ -128,155 +149,24 @@ class ServiceProvider extends BaseServiceProvider
 
         $this->app->singleton(TableRegistry::class);
 
+        $this->app->register(CommandServiceProvider::class);
+        $this->app->register(ConfigServiceProvider::class);
         $this->registerDefaults();
+        $this->app->register(MigrationServiceProvider::class);
+        $this->app->register(RouteServiceProvider::class);
+        $this->app->register(TranslationServiceProvider::class);
+        $this->app->register(ViewServiceProvider::class);
 
         $this->app->booting(function ()
         {
             $this->app->register(PluginServiceProvider::class);
+            $this->registerProviders();
         });
     }
 
     #endregion
 
     #region PROTECTED METHODS
-
-    /**
-     * @return void
-     */
-    protected function bootCommands(): void
-    {
-        $this->commands([
-            SyncPermissions::class,
-        ]);
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootLivewireComponents(): void
-    {
-        Livewire::component('narsil-input-relations', InputRelations::class);
-        Livewire::component('narsil-theme', Theme::class);
-        Livewire::component('narsil-user-settings', UserSettings::class);
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootMigrationEvents(): void
-    {
-        Event::listen(MigrationsEnded::class, function (): void
-        {
-            Cache::flush();
-
-            if (Schema::hasTable(Permission::TABLE))
-            {
-                Artisan::call('narsil:sync-permissions');
-            }
-        });
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootMigrations(): void
-    {
-        $this->loadMigrationsFrom([
-            __DIR__ . '/../database/migrations',
-        ]);
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootRoutes(): void
-    {
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootTranslations(): void
-    {
-        $this->loadTranslationsFrom(__DIR__ . '/../lang', 'narsil');
-    }
-
-    /**
-     * @return void
-     */
-    protected function bootViews(): void
-    {
-        $this->loadViewsFrom([
-            __DIR__ . '/../resources/views',
-        ], 'narsil');
-
-        Blade::componentNamespace('Narsil\\Base\\View\\Components', 'narsil');
-
-        View::composer('narsil::layouts.auth', function ($view): void
-        {
-            $home = app(Home::class)->jsonSerialize();
-            $settings = Schema::hasTable(Setting::TABLE)
-                ? Setting::getValues()
-                : [];
-            $sidebars = [
-                'base' => app(HomeSidebar::class)->jsonSerialize(),
-            ];
-
-            $cmsSidebar = 'Narsil\\Cms\\Contracts\\Menus\\CmsSidebar';
-
-            if (class_exists($cmsSidebar) || interface_exists($cmsSidebar))
-            {
-                $sidebars['cms'] = app($cmsSidebar)->jsonSerialize();
-            }
-
-            $name = str_starts_with(request()->path(), 'narsil/cms') ? 'cms' : 'base';
-
-            $view->with([
-                'auth' => Auth::user(),
-                'defaultColor' => $settings[Setting::DEFAULT_COLOR] ?? ColorEnum::GRAY->value,
-                'defaultRadius' => (float) ($settings[Setting::DEFAULT_RADIUS] ?? 0.25),
-                'menu' => app(Auth::check() ? AuthMenu::class : GuestMenu::class)->jsonSerialize(),
-                'navigation' => [
-                    'breadcrumb' => $this->getBreadcrumbs(),
-                    'home' => $home,
-                    'sidebars' => $sidebars,
-                ],
-                'session' => $this->getSession(),
-                'sidebar' => $sidebars[$name] ?? [],
-                'sidebarName' => $name,
-            ]);
-        });
-    }
-
-    /**
-     * @return array
-     */
-    private function getBreadcrumbs(): array
-    {
-        $service = 'Narsil\\Cms\\Services\\BreadcrumbService';
-
-        if (class_exists($service))
-        {
-            return $service::getBreadcrumbs(request());
-        }
-
-        return [];
-    }
-
-    /**
-     * @return array<string,mixed>
-     */
-    private function getSession(): array
-    {
-        return [
-            'languages' => LocaleService::languageOptions(app(Narsil::class)->getLocales()),
-            'locale' => app()->getLocale(),
-            UserConfiguration::COLOR => Session::get(UserConfiguration::COLOR),
-            UserConfiguration::RADIUS => Session::get(UserConfiguration::RADIUS),
-            UserConfiguration::THEME => Session::get(UserConfiguration::THEME),
-        ];
-    }
 
     /**
      * @return void
@@ -290,51 +180,106 @@ class ServiceProvider extends BaseServiceProvider
             ->action(SyncRolePermissions::class, Implementations\Actions\Roles\SyncRolePermissions::class)
             ->action(SyncUserPermissions::class, Implementations\Actions\Users\SyncUserPermissions::class)
             ->action(SyncUserRoles::class, Implementations\Actions\Users\SyncUserRoles::class)
-            ->form(AssetForm::class, Implementations\Forms\AssetForm::class)
+            ->field(AssetInputData::TYPE, AssetInputData::class)
+            ->field(CheckboxInputData::TYPE, CheckboxInputData::class)
+            ->field(DateInputData::TYPE, DateInputData::class)
+            ->field(DatetimeInputData::TYPE, DatetimeInputData::class)
+            ->field(EmailInputData::TYPE, EmailInputData::class)
+            ->field(FileInputData::TYPE, FileInputData::class)
+            ->field(IconInputData::TYPE, IconInputData::class)
+            ->field(NumberInputData::TYPE, NumberInputData::class)
+            ->field(PasswordInputData::TYPE, PasswordInputData::class)
+            ->field(RangeInputData::TYPE, RangeInputData::class)
+            ->field(RichTextInputData::TYPE, RichTextInputData::class)
+            ->field(SelectInputData::TYPE, SelectInputData::class)
+            ->field(SwitchInputData::TYPE, SwitchInputData::class)
+            ->field(TableInputData::TYPE, TableInputData::class)
+            ->field(TextareaInputData::TYPE, TextareaInputData::class)
+            ->field(TextInputData::TYPE, TextInputData::class)
+            ->field(TimeInputData::TYPE, TimeInputData::class)
             ->form(AiProviderForm::class, Implementations\Forms\AiProviderForm::class)
+            ->form(AssetForm::class, Implementations\Forms\AssetForm::class)
             ->form(ConfirmPasswordForm::class, Implementations\Forms\Fortify\ConfirmPasswordForm::class)
             ->form(ForgotPasswordForm::class, Implementations\Forms\Fortify\ForgotPasswordForm::class)
             ->form(LoginForm::class, Implementations\Forms\Fortify\LoginForm::class)
+            ->form(PermissionForm::class, Implementations\Forms\PermissionForm::class)
             ->form(ProfileForm::class, Implementations\Forms\Fortify\ProfileForm::class)
             ->form(RegisterForm::class, Implementations\Forms\Fortify\RegisterForm::class)
             ->form(ResetPasswordForm::class, Implementations\Forms\Fortify\ResetPasswordForm::class)
-            ->form(TwoFactorChallengeForm::class, Implementations\Forms\Fortify\TwoFactorChallengeForm::class)
-            ->form(TwoFactorForm::class, Implementations\Forms\Fortify\TwoFactorForm::class)
-            ->form(UpdatePasswordForm::class, Implementations\Forms\Fortify\UpdatePasswordForm::class)
-            ->form(PermissionForm::class, Implementations\Forms\PermissionForm::class)
             ->form(RoleForm::class, Implementations\Forms\RoleForm::class)
             ->form(SettingsForm::class, Implementations\Forms\SettingsForm::class)
             ->form(TanStackTableForm::class, Implementations\Forms\TanStackTableForm::class)
+            ->form(TwoFactorChallengeForm::class, Implementations\Forms\Fortify\TwoFactorChallengeForm::class)
+            ->form(TwoFactorForm::class, Implementations\Forms\Fortify\TwoFactorForm::class)
+            ->form(UpdatePasswordForm::class, Implementations\Forms\Fortify\UpdatePasswordForm::class)
             ->form(UserBookmarkForm::class, Implementations\Forms\UserBookmarkForm::class)
             ->form(UserConfigurationForm::class, Implementations\Forms\UserConfigurationForm::class)
             ->form(UserForm::class, Implementations\Forms\UserForm::class)
+            ->locales(LocaleEnum::values())
+            ->menu(AuthMenu::class, Implementations\Menus\AuthMenu::class)
+            ->menu(GuestMenu::class, Implementations\Menus\GuestMenu::class)
             ->menu(Home::class, Implementations\Menus\Home::class)
             ->menu(HomeSidebar::class, Implementations\Menus\HomeSidebar::class)
             ->modelDefinition(AiProvider::class, AiProviderDefinition::class)
-            ->modelDefinition(User::class, UserDefinition::class)
+            ->modelDefinition(Asset::class, AssetDefinition::class)
             ->modelDefinition(Permission::class, PermissionDefinition::class)
             ->modelDefinition(Role::class, RoleDefinition::class)
             ->modelDefinition(Setting::class, SettingDefinition::class)
-            ->modelDefinition(Asset::class, AssetDefinition::class)
+            ->modelDefinition(User::class, UserDefinition::class)
+            ->relation(AssetInputData::TYPE)
             ->request(AiProviderFormRequest::class, Implementations\Requests\AiProviderFormRequest::class)
             ->request(AssetFormRequest::class, Implementations\Requests\AssetFormRequest::class)
+            ->request(ConfirmPasswordRequest::class, Implementations\Requests\Fortify\ConfirmPasswordRequest::class)
             ->request(CreateNewUserFormRequest::class, Implementations\Requests\Fortify\CreateNewUserFormRequest::class)
+            ->request(FetchFormRequest::class, Implementations\Requests\FetchFormRequest::class)
+            ->request(ForgotPasswordRequest::class, Implementations\Requests\Fortify\ForgotPasswordRequest::class)
+            ->request(HomeRequest::class, Implementations\Requests\HomeRequest::class)
+            ->request(LoginRequest::class, Implementations\Requests\Fortify\LoginRequest::class)
+            ->request(ModelCreateRequest::class, Implementations\Requests\ModelCreateRequest::class)
+            ->request(ModelDestroyManyRequest::class, Implementations\Requests\ModelDestroyManyRequest::class)
+            ->request(ModelDestroyRequest::class, Implementations\Requests\ModelDestroyRequest::class)
+            ->request(ModelEditRequest::class, Implementations\Requests\ModelEditRequest::class)
+            ->request(ModelFormRequest::class, Implementations\Requests\ModelFormRequest::class)
+            ->request(ModelIndexRequest::class, Implementations\Requests\ModelIndexRequest::class)
+            ->request(ModelReplicateManyRequest::class, Implementations\Requests\ModelReplicateManyRequest::class)
+            ->request(ModelReplicateRequest::class, Implementations\Requests\ModelReplicateRequest::class)
+            ->request(PermissionFormRequest::class, Implementations\Requests\PermissionFormRequest::class)
+            ->request(RegisterRequest::class, Implementations\Requests\Fortify\RegisterRequest::class)
+            ->request(ResetPasswordRequest::class, Implementations\Requests\Fortify\ResetPasswordRequest::class)
             ->request(ResetUserPasswordFormRequest::class, Implementations\Requests\Fortify\ResetUserPasswordFormRequest::class)
+            ->request(RoleFormRequest::class, Implementations\Requests\RoleFormRequest::class)
+            ->request(SessionFormRequest::class, Implementations\Requests\SessionFormRequest::class)
+            ->request(SettingsEditRequest::class, Implementations\Requests\SettingsEditRequest::class)
+            ->request(SettingsFormRequest::class, Implementations\Requests\SettingsFormRequest::class)
+            ->request(TanStackTableDestroyRequest::class, Implementations\Requests\TanStackTableDestroyRequest::class)
+            ->request(TanStackTableFormRequest::class, Implementations\Requests\TanStackTableFormRequest::class)
+            ->request(TwoFactorChallengeRequest::class, Implementations\Requests\Fortify\TwoFactorChallengeRequest::class)
             ->request(UpdateUserPasswordFormRequest::class, Implementations\Requests\Fortify\UpdateUserPasswordFormRequest::class)
             ->request(UpdateUserProfileInformationFormRequest::class, Implementations\Requests\Fortify\UpdateUserProfileInformationFormRequest::class)
-            ->request(PermissionFormRequest::class, Implementations\Requests\PermissionFormRequest::class)
-            ->request(RoleFormRequest::class, Implementations\Requests\RoleFormRequest::class)
-            ->request(SettingsFormRequest::class, Implementations\Requests\SettingsFormRequest::class)
-            ->request(TanStackTableFormRequest::class, Implementations\Requests\TanStackTableFormRequest::class)
+            ->request(UserBookmarkDestroyRequest::class, Implementations\Requests\UserBookmarkDestroyRequest::class)
             ->request(UserBookmarkFormRequest::class, Implementations\Requests\UserBookmarkFormRequest::class)
+            ->request(UserBookmarkIndexRequest::class, Implementations\Requests\UserBookmarkIndexRequest::class)
+            ->request(UserConfigurationEditRequest::class, Implementations\Requests\UserConfigurationEditRequest::class)
             ->request(UserConfigurationFormRequest::class, Implementations\Requests\UserConfigurationFormRequest::class)
             ->request(UserFormRequest::class, Implementations\Requests\UserFormRequest::class)
-            ->resource(UserResource::class, Implementations\Resources\UserResource::class)
-            ->locales([
-                'en',
-                'de',
-                'fr',
-            ]);
+            ->request(VerifyEmailRequest::class, Implementations\Requests\Fortify\VerifyEmailRequest::class)
+            ->resource(UserResource::class, Implementations\Resources\UserResource::class);
+    }
+
+    /**
+     * @return void
+     */
+    protected function registerProviders(): void
+    {
+        $this->app->register(ActionServiceProvider::class);
+        $this->app->register(FormRequestServiceProvider::class);
+        $this->app->register(FormServiceProvider::class);
+        $this->app->register(FortifyServiceProvider::class);
+        $this->app->register(HorizonServiceProvider::class);
+        $this->app->register(MenuServiceProvider::class);
+        $this->app->register(MiddlewareServiceProvider::class);
+        $this->app->register(MorphServiceProvider::class);
+        $this->app->register(ResourceServiceProvider::class);
     }
 
     #endregion

@@ -1,8 +1,12 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('flex w-fit items-stretch') }}
 	x-data="{
     submit(name, value) {
-            const form = document.getElementById({{ Illuminate\Support\Js::from($formId) }});
+            const form = document.getElementById({{ Js::from($formId) }});
 
             if (!form) {
                 return;
@@ -16,13 +20,13 @@
             form.requestSubmit();
         },
         saveAsNew() {
-            const form = document.getElementById({{ Illuminate\Support\Js::from($formId) }});
+            const form = document.getElementById({{ Js::from($formId) }});
 
             if (!form) {
                 return;
             }
 
-            form.action = {{ Illuminate\Support\Js::from($saveAsNewUrl) }};
+            form.action = {{ Js::from($saveAsNewUrl) }};
             form.method = 'post';
             form.querySelector('input[name=_method]')?.remove();
             form.submit();
@@ -40,7 +44,7 @@
     }
     if ($event.code === 'KeyS' && $event.shiftKey && {{ $createUrl ? 'true' : 'false' }}) {
         $event.preventDefault();
-        submit('_to', {{ Illuminate\Support\Js::from($createUrl) }});
+        submit('_to', {{ Js::from($createUrl) }});
     }
     if ($event.code === 'KeyS' && !$event.shiftKey) {
         $event.preventDefault();

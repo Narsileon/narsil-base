@@ -25,7 +25,7 @@ class Setting extends Model
     public function __construct(array $attributes = [])
     {
         $this->table = self::TABLE;
-        $this->primaryKey = self::HANDLE;
+        $this->primaryKey = self::KEY;
         $this->keyType = 'string';
         $this->incrementing = false;
         $this->timestamps = false;
@@ -69,11 +69,11 @@ class Setting extends Model
     final public const DEFAULT_RADIUS = 'default_radius';
 
     /**
-     * The name of the settings handle column.
+     * The name of the setting key column.
      *
      * @var string
      */
-    final public const HANDLE = 'handle';
+    final public const KEY = 'key';
 
     /**
      * The name of the setting value column.
@@ -89,15 +89,15 @@ class Setting extends Model
     #region PUBLIC METHODS
 
     /**
-     * @param string $handle
+     * @param string $key
      * @param mixed $default
      *
      * @return mixed
      */
-    final public static function getValue(string $handle, mixed $default = null): mixed
+    final public static function getValue(string $key, mixed $default = null): mixed
     {
         return static::query()
-            ->where(self::HANDLE, $handle)
+            ->where(self::KEY, $key)
             ->value(self::VALUE) ?? $default;
     }
 
@@ -107,20 +107,20 @@ class Setting extends Model
     final public static function getValues(): array
     {
         return static::query()
-            ->pluck(self::VALUE, self::HANDLE)
+            ->pluck(self::VALUE, self::KEY)
             ->all();
     }
 
     /**
-     * @param string $handle
+     * @param string $key
      * @param string $value
      *
      * @return self
      */
-    final public static function setValue(string $handle, string $value): self
+    final public static function setValue(string $key, string $value): self
     {
         return static::query()->updateOrCreate(
-            [self::HANDLE => $handle],
+            [self::KEY => $key],
             [self::VALUE => $value],
         );
     }

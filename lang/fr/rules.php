@@ -17,6 +17,7 @@ return [
     RuleEnum::DECIMAL->value => 'Décimal',
     RuleEnum::DISTINCT->value => 'Distinct',
     RuleEnum::EMAIL->value => 'E-mail',
+    RuleEnum::FILE->value => 'Fichier',
     RuleEnum::IMAGE->value => 'Image',
     RuleEnum::INTEGER->value => 'Entier',
     RuleEnum::LOWERCASE->value => 'Minuscules',

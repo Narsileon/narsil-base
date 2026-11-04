@@ -7,11 +7,10 @@ namespace Narsil\Base\Http\Controllers\Models;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelDestroyManyRequest;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
-use Narsil\Base\Http\Requests\DestroyManyRequest;
 use Narsil\Base\Services\ModelDefinitionService;
 use Narsil\Base\Services\ModelHookService;
 use Narsil\Base\Services\ModelService;
@@ -23,20 +22,18 @@ final class ModelDestroyManyController extends ModelController
     #region PUBLIC METHODS
 
     /**
-     * @param DestroyManyRequest $request
+     * @param ModelDestroyManyRequest $request
      *
      * @return RedirectResponse
      */
-    public function __invoke(DestroyManyRequest $request): RedirectResponse
+    public function __invoke(ModelDestroyManyRequest $request): RedirectResponse
     {
         $definition = $this->getDefinition($request);
         $definitionService = app(ModelDefinitionService::class);
         $modelClass = $definition->model();
         $model = new $modelClass();
 
-        $this->authorize(AbilityEnum::DELETE_ANY, $modelClass);
-
-        $ids = $request->validated(DestroyManyRequest::IDS);
+        $ids = $request->validated(ModelDestroyManyRequest::IDS);
         $models = $modelClass::query()
             ->whereIn($model->getKeyName(), $ids)
             ->get();

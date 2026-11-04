@@ -18,8 +18,10 @@ final class InputTree extends Component
     /**
      * @param string $id
      * @param string $name
-     * @param boolean $rootExclusive
      * @param mixed $value
+     * @param boolean $rootExclusive
+     * @param array $menu
+     * @param string|null $menuLabel
      *
      * @return void
      */
@@ -28,9 +30,13 @@ final class InputTree extends Component
         string $name,
         mixed $value = [],
         bool $rootExclusive = false,
+        array $menu = [],
+        ?string $menuLabel = null,
     ) {
         $this->id = $id;
         $this->items = $this->flattenItems(is_array($value) ? $value : []);
+        $this->menu = $menu;
+        $this->menuLabel = $menuLabel ?? trans('narsil::ui.menu');
         $this->name = $name;
         $this->rootExclusive = $rootExclusive;
     }
@@ -48,6 +54,16 @@ final class InputTree extends Component
      * @var array<int,array<string,mixed>>
      */
     public readonly array $items;
+
+    /**
+     * @var array
+     */
+    public readonly array $menu;
+
+    /**
+     * @var string
+     */
+    public readonly string $menuLabel;
 
     /**
      * @var string

@@ -17,13 +17,16 @@ final class DialogPopup extends Component
 
     /**
      * @param mixed $showCloseButton
+     * @param string $variant
      *
      * @return void
      */
     public function __construct(
-        mixed $showCloseButton = true
+        mixed $showCloseButton = true,
+        string $variant = 'default',
     ) {
         $this->showCloseButton = $showCloseButton;
+        $this->variant = $variant;
     }
 
     #endregion
@@ -34,6 +37,11 @@ final class DialogPopup extends Component
      * @var mixed
      */
     public readonly mixed $showCloseButton;
+
+    /**
+     * @var string
+     */
+    public readonly string $variant;
 
     #endregion
 

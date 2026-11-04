@@ -9,7 +9,7 @@ namespace Narsil\Base\Http\Controllers\Models;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelFormRequest;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
@@ -23,16 +23,14 @@ class ModelStoreController extends ModelController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelFormRequest $request
      *
      * @return JsonResponse|RedirectResponse
      */
-    public function __invoke(Request $request): JsonResponse|RedirectResponse
+    public function __invoke(ModelFormRequest $request): JsonResponse|RedirectResponse
     {
         $definition = $this->getDefinition($request);
         $modelClass = $definition->model();
-
-        $this->authorize(AbilityEnum::CREATE, $modelClass);
 
         $attributes = $this->validate($request, $definition->request());
         $model = new $modelClass();

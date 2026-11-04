@@ -11,13 +11,14 @@
     "license": "proprietary",
     "require": {
         "php": "^8.5",
+        "gehrisandro/tailwind-merge-laravel": "^1.4",
+        "intervention/image": "^3.11",
         "laravel/ai": "^1.0",
         "laravel/fortify": "^1.37",
         "laravel/framework": "^13.24",
         "laravel/horizon": "^5.48",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^3.0",
-        "gehrisandro/tailwind-merge-laravel": "^1.4",
         "livewire/livewire": "^4.0",
         "symfony/models-dev": "^174.0",
         "tightenco/ziggy": "^2.6"

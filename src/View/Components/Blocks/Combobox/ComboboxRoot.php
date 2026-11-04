@@ -283,7 +283,9 @@ final class ComboboxRoot extends Component
             $normalizedSearchLabel = $this->normalizeOptionLabel($searchLabel, $value);
 
             $normalizedOptions[] = [
+                'imageUrl' => data_get($option, 'imageUrl'),
                 'label' => $normalizedLabel,
+                'preview' => data_get($option, 'preview'),
                 'searchLabel' => strip_tags($normalizedSearchLabel),
                 'value' => (string) $value,
             ];

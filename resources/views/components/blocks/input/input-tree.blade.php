@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('grid gap-4') }}
 	x-data="narsilSortableTree({
@@ -11,6 +15,57 @@
 	x-on:sortable-list-move.window="moveById($event.detail.id, $event.detail.direction)"
 	x-on:tree-delete.window="deleteDialogUrl = $event.detail.url; deleteDialogOpen = true"
 >
+	@if ($menu)
+		<div
+			class="flex"
+		>
+			<x-narsil::ui.dropdown-menu.dropdown-menu-root>
+				<x-narsil::ui.dropdown-menu.dropdown-menu-trigger
+					variant="outline"
+				>
+					{{ $menuLabel }}
+				</x-narsil::ui.dropdown-menu.dropdown-menu-trigger>
+				<x-narsil::ui.dropdown-menu.dropdown-menu-portal>
+					<x-narsil::ui.dropdown-menu.dropdown-menu-positioner>
+						<x-narsil::ui.dropdown-menu.dropdown-menu-popup>
+							@foreach ($menu as $menuItem)
+								@if ($menuItem['children'] ?? [])
+									<x-narsil::blocks.dropdown-menu.dropdown-submenu
+										:icon="$menuItem['icon'] ?? null"
+										:label="$menuItem['label']"
+									>
+										@foreach ($menuItem['children'] as $child)
+											<x-narsil::ui.dropdown-menu.dropdown-menu-item
+												:href="$child['url'] ?? null"
+											>
+												@if ($child['icon'] ?? null)
+													<x-narsil::ui.icon.icon-root
+														:name="$child['icon']"
+													/>
+												@endif
+												{{ $child['label'] }}
+											</x-narsil::ui.dropdown-menu.dropdown-menu-item>
+										@endforeach
+									</x-narsil::blocks.dropdown-menu.dropdown-submenu>
+								@else
+									<x-narsil::ui.dropdown-menu.dropdown-menu-item
+										:href="$menuItem['url'] ?? null"
+									>
+										@if ($menuItem['icon'] ?? null)
+											<x-narsil::ui.icon.icon-root
+												:name="$menuItem['icon']"
+											/>
+										@endif
+										{{ $menuItem['label'] }}
+									</x-narsil::ui.dropdown-menu.dropdown-menu-item>
+								@endif
+							@endforeach
+						</x-narsil::ui.dropdown-menu.dropdown-menu-popup>
+					</x-narsil::ui.dropdown-menu.dropdown-menu-positioner>
+				</x-narsil::ui.dropdown-menu.dropdown-menu-portal>
+			</x-narsil::ui.dropdown-menu.dropdown-menu-root>
+		</div>
+	@endif
 	<div
 		class="hidden"
 		x-ref="input"
@@ -27,10 +82,8 @@
 				<div
 					class="bg-card text-card-foreground relative overflow-hidden rounded-xl border shadow-sm"
 					data-tree-item="{{ $item['id'] }}"
-					x-bind:style="'margin-left: ' + getItemDepth({{ Illuminate\Support\Js::from($item['id']) }}, {{ $item['depth'] }}) * 16 + 'px'"
-					x-data="{ order: [] }"
-					x-effect="order = getSiblingIds({{ Illuminate\Support\Js::from($item['id']) }})"
-					x-show="activeId === null || !isDescendant({{ Illuminate\Support\Js::from($item['id']) }}, activeId)"
+					x-bind:style="'margin-left: ' + getItemDepth({{ Js::from($item['id']) }}, {{ $item['depth'] }}) * 16 + 'px'"
+					x-show="activeId === null || !isDescendant({{ Js::from($item['id']) }}, activeId)"
 					x-sort:item="{{ $item['id'] }}"
 				>
 					<div
@@ -47,10 +100,11 @@
 								<a
 									class="min-w-0 grow cursor-pointer"
 									href="{{ $item['edit_url'] }}"
+									wire:navigate
 								>
 									<span
 										class="block truncate font-normal"
-										x-text="getLabel({{ Illuminate\Support\Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
+										x-text="getLabel({{ Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
 									>
 										{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (array_values($item['label'])[0] ?? '') : $item['label'] ?? '' }}
 										(id: {{ $item['id'] }})
@@ -59,7 +113,7 @@
 							@else
 								<span
 									class="min-w-0 grow truncate font-normal"
-									x-text="getLabel({{ Illuminate\Support\Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
+									x-text="getLabel({{ Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
 								>
 									{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (array_values($item['label'])[0] ?? '') : $item['label'] ?? '' }}
 									(id: {{ $item['id'] }})
@@ -76,7 +130,40 @@
 						<x-narsil::blocks.sortable.sortable-item-menu
 							:id="$item['id']"
 						>
-							@if ($item['create_url'] ?? null)
+							@if ($item['menu'] ?? [])
+								@foreach ($item['menu'] as $menuItem)
+									@if ($menuItem['children'] ?? [])
+										<x-narsil::blocks.dropdown-menu.dropdown-submenu
+											:icon="$menuItem['icon'] ?? null"
+											:label="$menuItem['label']"
+										>
+											@foreach ($menuItem['children'] as $child)
+												<x-narsil::ui.dropdown-menu.dropdown-menu-item
+													:href="$child['url'] ?? null"
+												>
+													@if ($child['icon'] ?? null)
+														<x-narsil::ui.icon.icon-root
+															:name="$child['icon']"
+														/>
+													@endif
+													{{ $child['label'] }}
+												</x-narsil::ui.dropdown-menu.dropdown-menu-item>
+											@endforeach
+										</x-narsil::blocks.dropdown-menu.dropdown-submenu>
+									@else
+										<x-narsil::ui.dropdown-menu.dropdown-menu-item
+											:href="$menuItem['url'] ?? null"
+										>
+											@if ($menuItem['icon'] ?? null)
+												<x-narsil::ui.icon.icon-root
+													:name="$menuItem['icon']"
+												/>
+											@endif
+											{{ $menuItem['label'] }}
+										</x-narsil::ui.dropdown-menu.dropdown-menu-item>
+									@endif
+								@endforeach
+							@elseif ($item['create_url'] ?? null)
 								<x-narsil::ui.dropdown-menu.dropdown-menu-item
 									:href="$item['create_url']"
 								>
@@ -124,7 +211,7 @@
 	></div>
 	<section
 		aria-modal="true"
-		class="bg-background text-foreground ring-foreground/10 fixed left-1/2 top-1/2 z-50 grid w-full max-w-xs -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-4 shadow-lg outline-none ring-1 sm:max-w-sm"
+		class="bg-background text-foreground fixed left-1/2 top-1/2 z-50 grid w-full max-w-xs -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-4 shadow-lg outline-none sm:max-w-sm"
 		role="alertdialog"
 		x-cloak
 		x-show="deleteDialogOpen"

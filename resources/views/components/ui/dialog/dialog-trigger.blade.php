@@ -1,9 +1,8 @@
-<button
-	{{ $attributes->merge([
-	    'data-slot' => 'dialog-trigger',
-	    'type' => 'button',
-	]) }}
+<x-narsil::ui.button.button-root
+	{{ $attributes->merge(['data-slot' => 'dialog-trigger']) }}
+	:size="$size"
+	:variant="$variant"
 	x-on:click="$dispatch('dialog-open')"
 >
 	{{ $slot }}
-</button>
+</x-narsil::ui.button.button-root>

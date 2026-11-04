@@ -198,6 +198,8 @@ return [
     'attributes' => [
         'accept' => 'akzeptieren',
         'address' => 'Adresse',
+        'aspect_ratio' => 'Seitenverhältnis',
+        'caption' => 'Bildunterschrift',
         'autoComplete' => 'Autovervollständigung',
         'avatar' => 'Avatar',
         'city' => 'Stadt',

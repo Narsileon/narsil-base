@@ -7,6 +7,8 @@
 	x-data="{
     comboboxOpen: false,
     search: '',
+    resultSearch: '',
+    searchRequestId: 0,
     value: @js($initialValue),
     dropdownId: @js($dropdownId),
     fetchUrl: @js($fetchUrl),
@@ -24,9 +26,9 @@
     virtualStart: 0,
     virtualEnd: 0,
     filtered() {
-        const query = this.search.toLowerCase();
+        const query = (this.fetchUrl ? this.resultSearch : this.search).toLowerCase();
 
-        if (this.fetchUrl && query.length < this.minSearchLength) {
+        if (this.fetchUrl && this.search.length < this.minSearchLength) {
             return [];
         }
 
@@ -46,7 +48,9 @@
         }
 
         return {
+            imageUrl: option.imageUrl ?? null,
             label: String(label),
+            preview: option.preview ?? null,
             searchLabel: String(searchLabel),
             value: String(value),
         };
@@ -56,13 +60,16 @@
             return;
         }
 
+        const requestId = this.searchRequestId;
+        const search = this.search;
         this.loading = true;
 
         try {
             const url = new URL(this.fetchUrl, window.location.origin);
-            url.searchParams.set('search', this.search);
+            url.searchParams.set('search', search);
             const response = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
             const fetchedOptions = await response.json();
+            if (requestId !== this.searchRequestId || search !== this.search) return;
             const mergedOptions = [...this.options, ...(Array.isArray(fetchedOptions) ? fetchedOptions : [])]
                 .map(option => this.normalizeOption(option));
             const seenValues = new Set();
@@ -76,8 +83,9 @@
 
                 return true;
             });
+            this.resultSearch = search;
         } finally {
-            this.loading = false;
+            if (requestId === this.searchRequestId) this.loading = false;
         }
     },
     updateVirtualWindow() {
@@ -144,6 +152,7 @@
         return this.options.find(option => this.selected(option.value));
     },
     select(optionValue) {
+        const selectedOption = this.options.find(option => String(option.value) === String(optionValue));
         @if($multiple)
         const next = String(optionValue);
         this.value = this.selected(next) ? this.value.filter(item => item !== next) : [...this.value, next];
@@ -154,7 +163,7 @@
         @endif
         this.search = '';
         if (this.model) $wire.$set(this.model, this.value, true);
-        this.$dispatch('combobox-change', { id: @js($id), value: this.value });
+        this.$dispatch('combobox-change', { id: @js($id), option: selectedOption, value: this.value });
         if (this.reload) {
             this.$dispatch('form-reload', {
                 form: this.$root.closest('form'),
@@ -215,6 +224,15 @@
 			:required="$required"
 			x-bind:aria-label="renderLabel ? (selectedOption()?.searchLabel ?? label()) : null"
 		>
+			<template
+				x-if="selectedOption()?.preview"
+			>
+				<img
+					alt=""
+					class="size-7 shrink-0 rounded object-cover"
+					x-bind:src="selectedOption().preview"
+				/>
+			</template>
 			@if ($renderLabel)
 				<span
 					class="grow text-left"
@@ -286,6 +304,16 @@
 								data-slot="combobox-item"
 								x-on:click="select(option.value)"
 							>
+								<template
+									x-if="option.preview"
+								>
+									<img
+										alt=""
+										class="size-7 shrink-0 rounded object-cover"
+										loading="lazy"
+										x-bind:src="option.preview"
+									/>
+								</template>
 								@if ($renderLabel)
 									<span
 										class="whitespace-nowrap"

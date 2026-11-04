@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('grid gap-1 border-b p-2')->merge([
 	    'data-slot' => 'form-language',
@@ -32,7 +36,7 @@
 			>
 				<span
 					class="before:bg-constructive relative pl-5 font-normal before:absolute before:left-0 before:top-1/2 before:size-1.5 before:-translate-y-1/2 before:rounded-full"
-					x-bind:class="formLanguage === {{ Illuminate\Support\Js::from($language['value']) }} ?
+					x-bind:class="formLanguage === {{ Js::from($language['value']) }} ?
 					    'before:animate-pulse before:bg-constructive' : 'before:bg-foreground'"
 				>
 					{{ $language['label'] }}

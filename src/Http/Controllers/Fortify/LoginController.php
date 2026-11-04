@@ -7,8 +7,8 @@ namespace Narsil\Base\Http\Controllers\Fortify;
 #region USE
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 use Narsil\Base\Contracts\Forms\Fortify\LoginForm;
+use Narsil\Base\Contracts\Requests\Fortify\LoginRequest;
 use Narsil\Base\Http\Controllers\RenderController;
 
 #endregion
@@ -18,11 +18,11 @@ class LoginController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param LoginRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(LoginRequest $request): View
     {
         $form = $this->getForm();
 

@@ -6,8 +6,8 @@ namespace Narsil\Base\Implementations\Requests;
 
 #region USE
 
-use Illuminate\Foundation\Http\FormRequest;
 use Narsil\Base\Contracts\Requests\TanStackTableFormRequest as Contract;
+use Narsil\Base\Implementations\FormRequest;
 use Narsil\Base\Models\Users\TanStackTable;
 use Narsil\Base\Validation\FormRule;
 
@@ -16,6 +16,16 @@ use Narsil\Base\Validation\FormRule;
 class TanStackTableFormRequest extends FormRequest implements Contract
 {
     #region PUBLIC METHODS
+
+    /**
+     * {@inheritDoc}
+     */
+    public function authorize(): bool
+    {
+        $table = $this->route('table');
+
+        return !$table || $table->{TanStackTable::USER_ID} === $this->user()->getAuthIdentifier();
+    }
 
     /**
      * @return array

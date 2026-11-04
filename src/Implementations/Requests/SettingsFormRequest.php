@@ -6,7 +6,9 @@ namespace Narsil\Base\Implementations\Requests;
 
 #region USE
 
+use Illuminate\Support\Facades\Gate;
 use Narsil\Base\Contracts\Requests\SettingsFormRequest as Contract;
+use Narsil\Base\Enums\AbilityEnum;
 use Narsil\Base\Enums\ColorEnum;
 use Narsil\Base\Implementations\FormRequest;
 use Narsil\Base\Models\Setting;
@@ -17,6 +19,14 @@ use Narsil\Base\Validation\FormRule;
 class SettingsFormRequest extends FormRequest implements Contract
 {
     #region PUBLIC METHODS
+
+    /**
+     * {@inheritDoc}
+     */
+    public function authorize(): bool
+    {
+        return Gate::allows(AbilityEnum::UPDATE, new Setting());
+    }
 
     /**
      * {@inheritDoc}

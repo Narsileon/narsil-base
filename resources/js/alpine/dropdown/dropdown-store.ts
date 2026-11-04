@@ -7,7 +7,7 @@ type DropdownStore = {
   toggle: (this: DropdownStore, id: string) => void;
 };
 
-export default function registerDropdownStore(alpine: typeof Alpine): void {
+function registerDropdownStore(alpine: typeof Alpine): void {
   const dropdownStore: DropdownStore = {
     active: null,
     close(id: string): void {
@@ -15,9 +15,11 @@ export default function registerDropdownStore(alpine: typeof Alpine): void {
         this.active = null;
       }
     },
+
     open(id: string): void {
       this.active = id;
     },
+
     toggle(id: string): void {
       this.active = this.active === id ? null : id;
     },
@@ -25,3 +27,5 @@ export default function registerDropdownStore(alpine: typeof Alpine): void {
 
   alpine.store("narsilDropdown", dropdownStore);
 }
+
+export default registerDropdownStore;

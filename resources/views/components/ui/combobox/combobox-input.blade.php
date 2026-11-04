@@ -6,6 +6,7 @@
 	    ]) }}
 	x-model="search"
 	x-on:focus="$store.narsilDropdown.open(dropdownId)"
-	x-on:input="if (virtualized) { const list = $refs['combobox-list']; if (list) list.scrollTop = 0; $nextTick(() => updateVirtualWindow()); } fetchOptions()"
+	x-on:input="searchRequestId++; loading = false; if (virtualized) { const list = $refs['combobox-list']; if (list) list.scrollTop = 0; $nextTick(() => updateVirtualWindow()); }"
+	x-on:input.debounce.300ms="fetchOptions()"
 	x-ref="combobox-input"
 >

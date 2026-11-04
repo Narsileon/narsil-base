@@ -24,7 +24,7 @@
 
 	$classes[] = match ($size) {
 	    'lg' => 'h-11 px-6 has-[>svg]:px-2',
-	    'sm' => 'h-7 gap-1.5 px-3 has-[>svg]:px-2',
+	    'sm' => 'h-7 gap-1 px-3 has-[>svg]:px-2',
 	    'icon' => 'size-9',
 	    'icon-sm' => 'size-7 rounded-full p-1 [&>svg]:size-5',
 	    'icon-xs' => 'size-5 rounded-full p-1 [&>svg]:size-3',

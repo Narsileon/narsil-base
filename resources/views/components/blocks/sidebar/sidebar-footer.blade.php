@@ -15,7 +15,7 @@
 		<span
 			class="truncate opacity-100 transition-opacity duration-300 ease-linear group-data-[state=collapsed]:-z-10 group-data-[state=collapsed]:opacity-0"
 		>
-			{{ trans('narsil::accessibility.close_sidebar') }}
+			{{ trans('narsil::ui.close_sidebar') }}
 		</span>
 	</button>
 </footer>

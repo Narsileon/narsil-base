@@ -198,6 +198,8 @@ return [
     'attributes' => [
         'accept' => 'accepter',
         'address' => 'adresse',
+        'aspect_ratio' => 'rapport d’aspect',
+        'caption' => 'légende',
         'autoComplete' => 'auto-complétion',
         'avatar' => 'avatar',
         'city' => 'ville',

@@ -7,7 +7,7 @@ namespace Narsil\Base\Http\Controllers\Fortify;
 #region USE
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
+use Narsil\Base\Contracts\Requests\Fortify\VerifyEmailRequest;
 use Narsil\Base\Http\Controllers\RenderController;
 
 #endregion
@@ -17,11 +17,11 @@ class VerifyEmailController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param VerifyEmailRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(VerifyEmailRequest $request): View
     {
         return view('narsil::pages.fortify.verify-email', [
             'status' => session('status'),

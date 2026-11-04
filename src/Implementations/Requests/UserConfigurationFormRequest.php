@@ -20,6 +20,14 @@ class UserConfigurationFormRequest extends FormRequest implements Contract
     /**
      * {@inheritDoc}
      */
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public function rules(): array
     {
         return [

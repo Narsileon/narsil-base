@@ -65,6 +65,11 @@ abstract class FormRule extends Rule
     final public const EMAIL = RuleEnum::EMAIL->value;
 
     /**
+     * @var string
+     */
+    final public const FILE = RuleEnum::FILE->value;
+
+    /**
      * The name of the "image" rule.
      *
      * @var string
@@ -186,6 +191,17 @@ abstract class FormRule extends Rule
     }
 
     /**
+     * @param double $minimum
+     * @param double $maximum
+     *
+     * @return string
+     */
+    final public static function between(float $minimum, float $maximum): string
+    {
+        return "between:{$minimum},{$maximum}";
+    }
+
+    /**
      * @param string $value
      *
      * @return string
@@ -206,7 +222,17 @@ abstract class FormRule extends Rule
     }
 
     /**
-     * @param float $value
+     * @param double $value
+     *
+     * @return string
+     */
+    final public static function greaterThan(float $value): string
+    {
+        return "gt:{$value}";
+    }
+
+    /**
+     * @param double $value
      *
      * @return string
      */
@@ -216,7 +242,17 @@ abstract class FormRule extends Rule
     }
 
     /**
-     * @param float $value
+     * @param string[] $types
+     *
+     * @return string
+     */
+    final public static function mimetypes(array $types): string
+    {
+        return 'mimetypes:' . implode(',', $types);
+    }
+
+    /**
+     * @param double $value
      *
      * @return string
      */

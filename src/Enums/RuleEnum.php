@@ -51,6 +51,10 @@ enum RuleEnum: string
     /**
      * @var string
      */
+    case FILE = 'file';
+    /**
+     * @var string
+     */
     case IMAGE = 'image';
     /**
      * @var string

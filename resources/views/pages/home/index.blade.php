@@ -17,7 +17,7 @@
 						class="hover:bg-accent hover:text-accent-foreground flex h-full w-full flex-col items-center justify-center gap-3 text-center transition-colors"
 						href="{{ route($item['route'], $item['parameters'] ?? []) }}"
 					>
-						@if (!empty($item['icon']))
+						@if (filled($item['icon'] ?? null))
 							<x-narsil::ui.icon.icon-root
 								:name="$item['icon']"
 							/>

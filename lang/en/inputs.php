@@ -45,7 +45,7 @@ return [
     SelectInputData::TYPE => 'Select',
     SwitchInputData::TYPE => 'Switch',
     TableInputData::TYPE => 'Table',
-    TextInputData::TYPE => 'Text',
     TextareaInputData::TYPE => 'Textarea',
+    TextInputData::TYPE => 'Text',
     TimeInputData::TYPE => 'Time',
 ];

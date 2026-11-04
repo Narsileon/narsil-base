@@ -7,11 +7,10 @@ namespace Narsil\Base\Http\Controllers\Models;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelReplicateManyRequest;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
-use Narsil\Base\Http\Requests\ReplicateManyRequest;
 use Narsil\Base\Services\ModelDefinitionService;
 use Narsil\Base\Services\ModelHookService;
 use Narsil\Base\Services\ModelService;
@@ -23,21 +22,19 @@ final class ModelReplicateManyController extends ModelController
     #region PUBLIC METHODS
 
     /**
-     * @param ReplicateManyRequest $request
+     * @param ModelReplicateManyRequest $request
      *
      * @return RedirectResponse
      */
-    public function __invoke(ReplicateManyRequest $request): RedirectResponse
+    public function __invoke(ModelReplicateManyRequest $request): RedirectResponse
     {
         $definition = $this->getDefinition($request);
         $modelClass = $definition->model();
         $definitionService = app(ModelDefinitionService::class);
         $model = new $modelClass();
 
-        $this->authorize(AbilityEnum::CREATE, $modelClass);
-
         $models = $modelClass::query()
-            ->findMany($request->validated(ReplicateManyRequest::IDS));
+            ->findMany($request->validated(ModelReplicateManyRequest::IDS));
 
         foreach ($models as $model)
         {

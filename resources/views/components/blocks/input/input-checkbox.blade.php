@@ -1,4 +1,4 @@
-@if (!empty($input->options))
+@if (filled($input->options))
 	<x-narsil::blocks.checkboxes.checkboxes-root
 		:disabled="$element->readOnly ?? false"
 		:id="$id"

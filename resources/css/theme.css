@@ -72,6 +72,10 @@
   --sidebar: var(--color-zinc-900);
 }
 
+.dark input:is([type="date"], [type="datetime-local"], [type="month"], [type="time"], [type="week"]) {
+  color-scheme: dark;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

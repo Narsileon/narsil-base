@@ -6,10 +6,9 @@ namespace Narsil\Base\Http\Controllers\Settings;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Narsil\Base\Contracts\Forms\SettingsForm;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\SettingsEditRequest;
 use Narsil\Base\Enums\RequestMethodEnum;
 use Narsil\Base\Http\Controllers\RenderController;
 use Narsil\Base\Models\Setting;
@@ -22,14 +21,12 @@ class SettingsEditController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param SettingsEditRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(SettingsEditRequest $request): View
     {
-        $this->authorize(AbilityEnum::UPDATE, new Setting());
-
         return $this->renderBlade('narsil::pages.resources.form', [
             'data' => Setting::getValues(),
             'form' => $this->getForm(),

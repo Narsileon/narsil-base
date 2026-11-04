@@ -45,7 +45,7 @@ return [
     SelectInputData::TYPE => 'Liste déroulante',
     SwitchInputData::TYPE => 'Interrupteur',
     TableInputData::TYPE => 'Tableau',
-    TextInputData::TYPE => 'Texte',
     TextareaInputData::TYPE => 'Zone de texte',
+    TextInputData::TYPE => 'Texte',
     TimeInputData::TYPE => 'Heure',
 ];

@@ -6,9 +6,8 @@ namespace Narsil\Base\Http\Controllers\Models;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelCreateRequest;
 use Narsil\Base\Enums\RequestMethodEnum;
 use Narsil\Base\Services\ModelService;
 
@@ -19,14 +18,13 @@ final class ModelCreateController extends ModelRenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelCreateRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(ModelCreateRequest $request): View
     {
         $definition = $this->getDefinition($request);
-        $this->authorize(AbilityEnum::CREATE, $definition->model());
         $form = $this->getForm($definition->form());
 
         return $this->renderModelForm($form);

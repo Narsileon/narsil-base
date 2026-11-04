@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('min-w-0') }}
 	x-data="narsilSortableList({
@@ -6,8 +10,8 @@
     templateSelector: ':scope > template[data-table-template]',
     indexToken: '__ROW__',
     uuidToken: '__TABLE_UUID__',
-    prefix: {{ Illuminate\Support\Js::from($name) }},
-    idPrefix: {{ Illuminate\Support\Js::from((string) $id) }},
+    prefix: {{ Js::from($name) }},
+    idPrefix: {{ Js::from((string) $id) }},
     placeholderSelector: '[data-table-placeholder]',
 })"
 	x-on:sortable-list-move.window="moveById($event.detail.id, $event.detail.direction)"

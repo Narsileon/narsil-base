@@ -8,6 +8,7 @@ namespace Narsil\Base\Http\Controllers;
 
 use Illuminate\View\View;
 use Narsil\Base\Contracts\Menus\Home;
+use Narsil\Base\Contracts\Requests\HomeRequest;
 
 #endregion
 
@@ -16,9 +17,11 @@ final class HomeController extends RenderController
     #region PUBLIC METHODS
 
     /**
+     * @param HomeRequest $request
+     *
      * @return View
      */
-    public function __invoke(): View
+    public function __invoke(HomeRequest $request): View
     {
         return $this->renderBlade('narsil::pages.home.index', [
             'items' => $this->getItems(),

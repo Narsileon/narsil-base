@@ -1,11 +1,17 @@
+@php
+	use Narsil\Base\Enums\RequestMethodEnum;
+	use Narsil\Base\Enums\ThemeEnum;
+	use Narsil\Base\Models\Users\UserConfiguration;
+@endphp
+
 <!DOCTYPE
 	html
 >
 <html
-	data-color="{{ session(\Narsil\Base\Models\Users\UserConfiguration::COLOR, $defaultColor) }}"
-	data-theme="{{ session(\Narsil\Base\Models\Users\UserConfiguration::THEME, \Narsil\Base\Enums\ThemeEnum::SYSTEM->value) }}"
+	data-color="{{ session(UserConfiguration::COLOR, $defaultColor) }}"
+	data-theme="{{ session(UserConfiguration::THEME, ThemeEnum::SYSTEM->value) }}"
 	lang="{{ str_replace('_', '-', app()->getLocale()) }}"
-	style="--radius: {{ session(\Narsil\Base\Models\Users\UserConfiguration::RADIUS, $defaultRadius) }}rem;"
+	style="--radius: {{ session(UserConfiguration::RADIUS, $defaultRadius) }}rem;"
 >
 
 <head>
@@ -113,7 +119,7 @@
 					@endif
 					<x-narsil::ui.dropdown-menu.dropdown-menu-root>
 						<x-narsil::ui.dropdown-menu.dropdown-menu-trigger
-							aria-label="{{ trans('narsil-cms::accessibility.user_menu') }}"
+							aria-label="{{ trans('narsil::ui.user_menu') }}"
 							class="hover:bg-accent hover:text-primary focus-visible:ring-ring inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2"
 						>
 							<x-narsil::ui.avatar.avatar-root>
@@ -144,7 +150,7 @@
 										@endif
 										@if (($item['id'] ?? null) === 'settings')
 											<x-narsil::ui.dropdown-menu.dropdown-menu-item
-												x-on:click="$dispatch('open-user-settings'); $dispatch('dialog-open')"
+												x-on:click="$dispatch('open-user-settings')"
 											>
 												<x-narsil::ui.icon.icon-root
 													:name="$item['icon'] ?? ''"
@@ -153,8 +159,8 @@
 												{{ $item['label'] }}
 											</x-narsil::ui.dropdown-menu.dropdown-menu-item>
 										@elseif (
-											($item['method'] ?? \Narsil\Base\Enums\RequestMethodEnum::GET->value) ===
-												\Narsil\Base\Enums\RequestMethodEnum::GET->value)
+											($item['method'] ?? RequestMethodEnum::GET->value) ===
+												RequestMethodEnum::GET->value)
 											<x-narsil::ui.dropdown-menu.dropdown-menu-item
 												:href="route($item['route'], $item['parameters'] ?? [])"
 												wire:navigate
@@ -172,8 +178,8 @@
 											>
 												@csrf
 												@if (
-													($item['method'] ?? \Narsil\Base\Enums\RequestMethodEnum::GET->value) !==
-														\Narsil\Base\Enums\RequestMethodEnum::POST->value)
+													($item['method'] ?? RequestMethodEnum::GET->value) !==
+														RequestMethodEnum::POST->value)
 													@method($item['method'])
 												@endif
 												<x-narsil::ui.dropdown-menu.dropdown-menu-item
@@ -205,9 +211,12 @@
 	@if (!$__env->hasSection('hideUserSettings'))
 		<livewire:narsil-user-settings />
 	@endif
-	@if (session('success'))
+	@if (session('error') || session('success'))
 		<x-narsil::blocks.toast.toast-root
-			:messages="['success' => session('success')]"
+			:messages="[
+			    'error' => session('error'),
+			    'success' => session('success'),
+			]"
 		/>
 	@endif
 	@livewireScriptConfig

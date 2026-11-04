@@ -1,7 +1,5 @@
 # Commands
 
-Commands for Narsil Base.
-
 ## Repository
 
 - [Narsil Skills](narsil-skills.md)

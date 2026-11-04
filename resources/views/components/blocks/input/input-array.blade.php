@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <div
 	{{ $attributes->twMerge('grid gap-4') }}
 	x-data="narsilSortableList({
@@ -6,7 +10,7 @@
     templateSelector: ':scope > template[data-array-template]',
     indexToken: '__ARRAY_INDEX__',
     uuidToken: '__ARRAY_UUID__',
-    prefix: {{ Illuminate\Support\Js::from($name) }},
+    prefix: {{ Js::from($name) }},
 })"
 	x-on:sortable-list-move.window="moveById($event.detail.id, $event.detail.direction)"
 	x-on:sortable-list-remove.window="removeById($event.detail.id)"

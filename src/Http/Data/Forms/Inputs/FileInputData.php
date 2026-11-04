@@ -12,8 +12,11 @@ use Narsil\Base\Http\Data\Forms\InputData;
 #endregion
 
 /**
- * @property string $defaultValue The value of the "default value" attribute.
  * @property string $accept The value of the "accept" attribute.
+ * @property string $defaultValue The value of the "default value" attribute.
+ * @property string $fileName The value of the "file name" attribute.
+ * @property boolean $imageEditor The value of the "image editor" attribute.
+ * @property string $previewUrl The value of the "preview url" attribute.
  */
 class FileInputData extends InputData
 {
@@ -45,6 +48,27 @@ class FileInputData extends InputData
      * @var string
      */
     final public const ACCEPT = 'accept';
+
+    /**
+     * The name of the "file name" attribute.
+     *
+     * @var string
+     */
+    final public const FILE_NAME = 'fileName';
+
+    /**
+     * The name of the "image editor" attribute.
+     *
+     * @var string
+     */
+    final public const IMAGE_EDITOR = 'imageEditor';
+
+    /**
+     * The name of the "preview url" attribute.
+     *
+     * @var string
+     */
+    final public const PREVIEW_URL = 'previewUrl';
 
     /**
      * The name of the "type" attribute.

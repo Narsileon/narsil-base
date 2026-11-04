@@ -9,6 +9,7 @@ namespace Narsil\Base\Models;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Model;
 use Narsil\Base\Policies\AiProviderPolicy;
+use Narsil\Base\Traits\Blameable;
 use Narsil\Base\Traits\HasDatetimes;
 
 #endregion
@@ -16,6 +17,7 @@ use Narsil\Base\Traits\HasDatetimes;
 #[UsePolicy(AiProviderPolicy::class)]
 class AiProvider extends Model
 {
+    use Blameable;
     use HasDatetimes;
 
     #region CONSTRUCTOR

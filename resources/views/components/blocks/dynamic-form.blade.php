@@ -22,7 +22,7 @@
 					<x-narsil::blocks.input.input-select
 						:id="$id"
 						:input="$input"
-						:model="$id"
+						:model="$modelName($id)"
 						:value="$values[$id] ?? ($input['defaultValue'] ?? '')"
 					/>
 				@else
@@ -38,7 +38,7 @@
 									min="{{ $input['min'] }}"
 									step="{{ $input['step'] }}"
 									type="range"
-									wire:model.live="{{ $id }}"
+									wire:model.live="{{ $modelName($id) }}"
 									x-on:input="$dispatch('dynamic-form-input', { id: '{{ $id }}', value: $event.target.value })"
 								>
 								<output
@@ -54,11 +54,11 @@
 								class="bg-accent/50 focus-visible:ring-ring h-9 w-full rounded-lg border px-2.5 outline-none focus-visible:ring-2"
 								id="{{ $id }}"
 								type="text"
-								wire:model.live="{{ $id }}"
+								wire:model.live="{{ $modelName($id) }}"
 							>
 					@endswitch
 				@endif
-				@error($id)
+				@error($modelName($id))
 					<p
 						class="text-destructive"
 						role="alert"

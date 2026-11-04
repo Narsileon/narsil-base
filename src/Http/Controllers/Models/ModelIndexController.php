@@ -6,9 +6,8 @@ namespace Narsil\Base\Http\Controllers\Models;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelIndexRequest;
 use Narsil\Base\Http\Collections\DataTableCollection;
 use Narsil\Base\Services\ModelService;
 
@@ -19,16 +18,14 @@ final class ModelIndexController extends ModelRenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelIndexRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(ModelIndexRequest $request): View
     {
         $definition = $this->getDefinition($request);
         $modelClass = $definition->model();
-
-        $this->authorize(AbilityEnum::VIEW_ANY, $modelClass);
 
         $query = $modelClass::query()
             ->with($definition->indexWith())

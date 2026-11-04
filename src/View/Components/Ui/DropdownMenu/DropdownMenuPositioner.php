@@ -17,13 +17,16 @@ final class DropdownMenuPositioner extends Component
 
     /**
      * @param mixed $align
+     * @param int $offset
      *
      * @return void
      */
     public function __construct(
-        mixed $align = 'start'
+        mixed $align = 'start',
+        int $offset = 4
     ) {
         $this->align = $align;
+        $this->offset = $offset;
     }
 
     #endregion
@@ -34,6 +37,11 @@ final class DropdownMenuPositioner extends Component
      * @var mixed
      */
     public readonly mixed $align;
+
+    /**
+     * @var int
+     */
+    public readonly int $offset;
 
     #endregion
 

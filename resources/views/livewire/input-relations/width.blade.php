@@ -12,7 +12,7 @@
 				class="h-full w-2.5 rounded-none border-none p-0"
 				variant="outline"
 				wire:click="setWidth('{{ $list['path'] }}', '{{ $row['uuid'] }}', {{ $option }})"
-				x-bind:class="preview >= {{ $option }} && 'bg-accent text-accent-foreground'"
+				x-bind:style="preview >= {{ $option }} ? { backgroundColor: 'var(--accent)' } : {}"
 				x-on:mouseenter="preview = {{ $option }}"
 			/>
 		@endforeach

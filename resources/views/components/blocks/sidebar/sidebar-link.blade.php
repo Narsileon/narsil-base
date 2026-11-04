@@ -9,7 +9,7 @@
 	@if (($item['target'] ?? null) !== '_blank') wire:navigate @endif
 	@if (($item['target'] ?? null) === '_blank') target="_blank" @endif
 >
-	@if (!empty($item['icon']))
+	@if (filled($item['icon'] ?? null))
 		<x-narsil::ui.icon.icon-root
 			:name="$item['icon']"
 			class="text-primary shrink-0"

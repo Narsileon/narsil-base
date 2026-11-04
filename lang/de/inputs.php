@@ -45,7 +45,7 @@ return [
     SelectInputData::TYPE => 'Auswahlliste',
     SwitchInputData::TYPE => 'Schalter',
     TableInputData::TYPE => 'Tabelle',
-    TextInputData::TYPE => 'Text',
     TextareaInputData::TYPE => 'Textbereich',
+    TextInputData::TYPE => 'Text',
     TimeInputData::TYPE => 'Uhrzeit',
 ];

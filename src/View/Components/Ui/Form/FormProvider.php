@@ -8,6 +8,7 @@ namespace Narsil\Base\View\Components\Ui\Form;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Narsil\Base\Enums\LocaleEnum;
 
 #endregion
 
@@ -22,7 +23,7 @@ final class FormProvider extends Component
      * @return void
      */
     public function __construct(
-        mixed $defaultLanguage = 'en',
+        mixed $defaultLanguage = LocaleEnum::ENGLISH->value,
         mixed $languages = []
     ) {
         $this->defaultLanguage = $defaultLanguage;

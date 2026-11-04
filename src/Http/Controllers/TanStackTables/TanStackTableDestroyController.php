@@ -7,7 +7,7 @@ namespace Narsil\Base\Http\Controllers\TanStackTables;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
+use Narsil\Base\Contracts\Requests\TanStackTableDestroyRequest;
 use Narsil\Base\Models\Users\TanStackTable;
 
 #endregion
@@ -17,16 +17,14 @@ class TanStackTableDestroyController
     #region PUBLIC METHODS
 
     /**
+     * @param TanStackTableDestroyRequest $request
      * @param TanStackTable $table
      *
      * @return RedirectResponse
      */
-    public function __invoke(TanStackTable $table): RedirectResponse
+    public function __invoke(TanStackTableDestroyRequest $request, TanStackTable $table): RedirectResponse
     {
-        TanStackTable::query()
-            ->whereKey($table->getKey())
-            ->where(TanStackTable::USER_ID, Auth::id())
-            ->delete();
+        $table->delete();
 
         return back();
     }

@@ -24,9 +24,13 @@
 		:variant="$variant"
 		class="{{ $triggerClass }}"
 	>
-		<x-narsil::ui.select.select-value><span
+		<x-narsil::ui.select.select-value>
+			<span
 				x-html="label()"
-			>{!! $selected['label'] ?? ($placeholder ?? trans('narsil::placeholders.choose')) !!}</span></x-narsil::ui.select.select-value>
+			>
+				{!! $selected['label'] ?? ($placeholder ?? trans('narsil::placeholders.choose')) !!}
+			</span>
+		</x-narsil::ui.select.select-value>
 		<x-narsil::ui.select.select-icon />
 	</x-narsil::ui.select.select-trigger>
 	<input

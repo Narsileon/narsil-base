@@ -7,8 +7,8 @@ namespace Narsil\Base\Http\Controllers\Fortify;
 #region USE
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 use Narsil\Base\Contracts\Forms\Fortify\ResetPasswordForm;
+use Narsil\Base\Contracts\Requests\Fortify\ResetPasswordRequest;
 use Narsil\Base\Http\Controllers\RenderController;
 
 #endregion
@@ -18,11 +18,11 @@ class ResetPasswordController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ResetPasswordRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(ResetPasswordRequest $request): View
     {
         $form = $this->getForm();
         $token = $request->route('token');

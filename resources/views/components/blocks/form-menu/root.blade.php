@@ -18,6 +18,18 @@
 					align="end"
 				>
 					<x-narsil::ui.dropdown-menu.dropdown-menu-popup>
+						@if ($replicateUrl)
+							<x-narsil::ui.dropdown-menu.dropdown-menu-item
+								:form="$replicateFormId"
+								type="submit"
+								x-on:click="$dispatch('dropdown-menu-close')"
+							>
+								<x-narsil::ui.icon.icon-root
+									name="fa-regular-copy"
+								/>
+								{{ trans('narsil::ui.duplicate') }}
+							</x-narsil::ui.dropdown-menu.dropdown-menu-item>
+						@endif
 						@if ($unpublishUrl)
 							<x-narsil::ui.dropdown-menu.dropdown-menu-item
 								:form="$unpublishFormId"
@@ -30,7 +42,7 @@
 								{{ trans('narsil::ui.unpublish') }}
 							</x-narsil::ui.dropdown-menu.dropdown-menu-item>
 						@endif
-						@if ($deleteUrl && $unpublishUrl)
+						@if ($deleteUrl && ($replicateUrl || $unpublishUrl))
 							<x-narsil::ui.dropdown-menu.dropdown-menu-separator />
 						@endif
 						@if ($deleteUrl)
@@ -55,6 +67,15 @@
 		{{ $attributes->twMerge() }}
 		data-slot="form-menu-actions"
 	>
+		@if ($replicateUrl)
+			<form
+				id="{{ $replicateFormId }}"
+				action="{{ $replicateUrl }}"
+				method="POST"
+			>
+				@csrf
+			</form>
+		@endif
 		@if ($unpublishUrl)
 			<form
 				action="{{ $unpublishUrl }}"

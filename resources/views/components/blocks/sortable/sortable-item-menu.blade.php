@@ -23,7 +23,7 @@
 					>
 						<x-narsil::ui.dropdown-menu.dropdown-menu-item
 							data-sortable-item="{{ $id }}"
-							x-bind:data-disabled="order.indexOf($el.dataset.sortableItem) === 0"
+							x-bind:data-disabled="!canMoveById($el.dataset.sortableItem, -1)"
 							x-on:click="$dispatch('sortable-list-move', { id: $el.dataset.sortableItem, direction: -1 }); dropdownOpen = false"
 						>
 							<x-narsil::ui.icon.icon-root
@@ -33,7 +33,7 @@
 						</x-narsil::ui.dropdown-menu.dropdown-menu-item>
 						<x-narsil::ui.dropdown-menu.dropdown-menu-item
 							data-sortable-item="{{ $id }}"
-							x-bind:data-disabled="order.indexOf($el.dataset.sortableItem) === order.length - 1"
+							x-bind:data-disabled="!canMoveById($el.dataset.sortableItem, 1)"
 							x-on:click="$dispatch('sortable-list-move', { id: $el.dataset.sortableItem, direction: 1 }); dropdownOpen = false"
 						>
 							<x-narsil::ui.icon.icon-root

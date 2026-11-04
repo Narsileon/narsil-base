@@ -13,7 +13,7 @@
 					<x-narsil::ui.breadcrumb.breadcrumb-page>
 						{{ $item['label'] ?? '' }}
 					</x-narsil::ui.breadcrumb.breadcrumb-page>
-				@elseif (!empty($item['href']))
+				@elseif (filled($item['href'] ?? null))
 					<x-narsil::ui.breadcrumb.breadcrumb-link
 						href="{{ $item['href'] }}"
 						wire:navigate

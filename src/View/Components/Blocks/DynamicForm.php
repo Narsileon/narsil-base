@@ -18,14 +18,17 @@ final class DynamicForm extends Component
     /**
      * @param mixed $form
      * @param mixed $values
+     * @param string $modelPrefix
      *
      * @return void
      */
     public function __construct(
         mixed $form,
-        mixed $values = []
+        mixed $values = [],
+        string $modelPrefix = ''
     ) {
         $this->form = $form;
+        $this->modelPrefix = $modelPrefix;
         $this->values = $values;
     }
 
@@ -39,6 +42,11 @@ final class DynamicForm extends Component
     public readonly mixed $form;
 
     /**
+     * @var string
+     */
+    public readonly string $modelPrefix;
+
+    /**
      * @var mixed
      */
     public readonly mixed $values;
@@ -46,6 +54,16 @@ final class DynamicForm extends Component
     #endregion
 
     #region PUBLIC METHODS
+
+    /**
+     * @param string $id
+     *
+     * @return string
+     */
+    public function modelName(string $id): string
+    {
+        return $this->modelPrefix . $id;
+    }
 
     /**
      * @return View

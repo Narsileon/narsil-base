@@ -6,8 +6,8 @@ namespace Narsil\Base\Http\Data\Forms\Inputs;
 
 #region USE
 
+use Narsil\Base\Http\Data\Forms\FieldData;
 use Narsil\Base\Http\Data\Forms\InputData;
-use Narsil\Cms\Http\Data\Forms\FieldData;
 
 #endregion
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 #region USE
 
 use Illuminate\Support\Facades\Route;
+use Narsil\Base\Http\Controllers\Assets\AssetSearchController;
 use Narsil\Base\Http\Controllers\Fetch\FetchFormController;
 use Narsil\Base\Http\Controllers\HomeController;
 use Narsil\Base\Http\Controllers\Settings\SettingsEditController;
@@ -24,6 +25,9 @@ Route::middleware([
 {
     Route::get('/', HomeController::class)
         ->name('home');
+
+    Route::get('asset-search', AssetSearchController::class)
+        ->name('assets.search');
 
     Route::get('forms/{form}', FetchFormController::class)
         ->name('forms.fetch');

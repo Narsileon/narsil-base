@@ -5,7 +5,7 @@ type SubmenuAnchor = {
   getBoundingClientRect: () => DOMRect;
 };
 
-export default function registerDropdownMenuSubmenu(alpine: typeof Alpine): void {
+function registerDropdownMenuSubmenu(alpine: typeof Alpine): void {
   alpine.data("narsilDropdownMenuSubmenu", function () {
     let anchor: SubmenuAnchor | null = null;
 
@@ -24,13 +24,15 @@ export default function registerDropdownMenuSubmenu(alpine: typeof Alpine): void
               const parentPopup = trigger.closest<HTMLElement>(
                 "[data-slot=dropdown-menu-popup], [data-slot=dropdown-menu-submenu-popup]",
               );
-              const parentRect = parentPopup?.getBoundingClientRect() ?? triggerRect;
+              const parentRect =
+                parentPopup?.getBoundingClientRect() ?? triggerRect;
               const popup = positioner.querySelector<HTMLElement>(
                 "[data-slot=dropdown-menu-submenu-popup]",
               );
               const popupStyle = getComputedStyle(popup ?? positioner);
               const topInset =
-                parseFloat(popupStyle.paddingTop) + parseFloat(popupStyle.borderTopWidth);
+                parseFloat(popupStyle.paddingTop) +
+                parseFloat(popupStyle.borderTopWidth);
 
               return new DOMRect(
                 parentRect.left,
@@ -47,3 +49,5 @@ export default function registerDropdownMenuSubmenu(alpine: typeof Alpine): void
     };
   });
 }
+
+export default registerDropdownMenuSubmenu;

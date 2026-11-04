@@ -6,8 +6,10 @@ namespace Narsil\Base\Definitions;
 
 #region USE
 
+use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Enums\ModelOperationEnum;
 use Narsil\Base\Implementations\Forms\AssetForm;
+use Narsil\Base\Implementations\Hooks\Assets\AssetStoreHook;
 use Narsil\Base\Implementations\Requests\AssetFormRequest;
 use Narsil\Base\Implementations\Tables\AssetTable;
 use Narsil\Base\Models\Storages\Asset;
@@ -25,6 +27,24 @@ final class AssetDefinition extends AbstractModelDefinition
     public function form(): ?string
     {
         return AssetForm::class;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function hooks(): array
+    {
+        $hook = [
+            [
+                'hook' => AssetStoreHook::class,
+                'priority' => 0,
+            ],
+        ];
+
+        return [
+            ModelHookEventEnum::BEFORE_STORE->value => $hook,
+            ModelHookEventEnum::BEFORE_UPDATE->value => $hook,
+        ];
     }
 
     /**

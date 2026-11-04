@@ -61,69 +61,39 @@
 			:options="$options"
 			:value="$value"
 		/>
-	@elseif ($type === 'switch')
-		<x-narsil::blocks.input.input-switch
-			:element="$element"
-			:id="$id"
-			:name="$name"
-			:value="$value"
-		/>
-	@elseif ($type === 'checkbox')
-		<x-narsil::blocks.input.input-checkbox
-			:element="$element"
-			:id="$id"
-			:input="$input"
-			:name="$name"
-			:value="$value"
-		/>
 	@else
 		@switch($type)
-			@case('radio')
-				<x-narsil::ui.radio-group.radio-group-root>
-					@foreach ($input->options ?? [] as $option)
-						<x-narsil::ui.radio-group.radio-group-item
-							:checked="(string) $value === (string) $option->value"
-							:name="$name"
-							:required="$element->required ?? false"
-							:value="$option->value"
-						>
-							{{ strip_tags($option->label) }}
-						</x-narsil::ui.radio-group.radio-group-item>
-					@endforeach
-				</x-narsil::ui.radio-group.radio-group-root>
+			@case('array')
+				<x-narsil::blocks.input.input-array
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:languages="$languages"
+					:value="$value"
+				/>
 			@break
 
-			@case('select')
-				@if ($translatable)
-					<x-narsil::blocks.combobox.combobox-root
-						:clear-on-reload="$input->clearOnReload ?? []"
-						:id="$id"
-						:multiple="$input->multiple ?? false"
-						:name="''"
-						:options="$input->options ?? []"
-						:placeholder="$input->placeholder ?? null"
-						:reload="$input->reload ?? null"
-						:render-label="$input->renderLabel ?? false"
-						:required="$element->required ?? false"
-						:value="$value"
-						x-on:combobox-change="translationValues[fieldLanguage] = $event.detail.value"
-						x-on:field-language-change.window="value = translationValues[$event.detail.value] ?? ''"
-						x-on:form-language-change.window="value = translationValues[$event.detail.value] ?? ''"
-					/>
-				@else
-					<x-narsil::blocks.combobox.combobox-root
-						:clear-on-reload="$input->clearOnReload ?? []"
-						:id="$id"
-						:multiple="$input->multiple ?? false"
-						:name="$name"
-						:options="$input->options ?? []"
-						:placeholder="$input->placeholder ?? null"
-						:reload="$input->reload ?? null"
-						:render-label="$input->renderLabel ?? false"
-						:required="$element->required ?? false"
-						:value="$value"
-					/>
-				@endif
+			@case('asset')
+				<x-narsil::blocks.input.input-asset
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:languages="$languages"
+					:name="$name"
+					:options="$options"
+					:translation-values="$translationValues"
+					:value="$value"
+				/>
+			@break
+
+			@case('checkbox')
+				<x-narsil::blocks.input.input-checkbox
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:name="$name"
+					:value="$value"
+				/>
 			@break
 
 			@case('combobox')
@@ -133,6 +103,25 @@
 					:options="$input->options ?? []"
 					:placeholder="$input->placeholder ?? null"
 					:required="$element->required ?? false"
+					:value="$value"
+				/>
+			@break
+
+			@case('file')
+				<x-narsil::blocks.input.input-file
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:name="$name"
+				/>
+			@break
+
+			@case('icon')
+				<x-narsil::blocks.input.input-icon
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:name="$name"
 					:value="$value"
 				/>
 			@break
@@ -150,14 +139,28 @@
 				/>
 			@break
 
-			@case('icon')
-				<x-narsil::blocks.input.input-icon
+			@case('password')
+				<x-narsil::blocks.input.input-password
 					:element="$element"
 					:id="$id"
 					:input="$input"
 					:name="$name"
-					:value="$value"
 				/>
+			@break
+
+			@case('radio')
+				<x-narsil::ui.radio-group.radio-group-root>
+					@foreach ($input->options ?? [] as $option)
+						<x-narsil::ui.radio-group.radio-group-item
+							:checked="(string) $value === (string) $option->value"
+							:name="$name"
+							:required="$element->required ?? false"
+							:value="$option->value"
+						>
+							{{ strip_tags($option->label) }}
+						</x-narsil::ui.radio-group.radio-group-item>
+					@endforeach
+				</x-narsil::ui.radio-group.radio-group-root>
 			@break
 
 			@case('range')
@@ -169,6 +172,16 @@
 				/>
 			@break
 
+			@case('relations')
+				<x-narsil::blocks.input.input-relations
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:languages="$languages"
+					:value="$value"
+				/>
+			@break
+
 			@case('rich-text')
 				<x-narsil::blocks.input.input-rich-text
 					:element="$element"
@@ -176,6 +189,60 @@
 					:input="$input"
 					:languages="$languages"
 					:name="$name"
+					:value="$value"
+				/>
+			@break
+
+			@case('select')
+				@if ($translatable)
+					<x-narsil::blocks.combobox.combobox-root
+						:clear-on-reload="$input->clearOnReload ?? []"
+						:disabled="$element->readOnly ?? false"
+						:id="$id"
+						:multiple="$input->multiple ?? false"
+						:name="''"
+						:options="$input->options ?? []"
+						:placeholder="$input->placeholder ?? null"
+						:reload="$input->reload ?? null"
+						:render-label="$input->renderLabel ?? false"
+						:required="$element->required ?? false"
+						:value="$value"
+						x-on:combobox-change="translationValues[fieldLanguage] = $event.detail.value"
+						x-on:field-language-change.window="value = translationValues[$event.detail.value] ?? ''"
+						x-on:form-language-change.window="value = translationValues[$event.detail.value] ?? ''"
+					/>
+				@else
+					<x-narsil::blocks.combobox.combobox-root
+						:clear-on-reload="$input->clearOnReload ?? []"
+						:disabled="$element->readOnly ?? false"
+						:id="$id"
+						:multiple="$input->multiple ?? false"
+						:name="$name"
+						:options="$input->options ?? []"
+						:placeholder="$input->placeholder ?? null"
+						:reload="$input->reload ?? null"
+						:render-label="$input->renderLabel ?? false"
+						:required="$element->required ?? false"
+						:value="$value"
+					/>
+				@endif
+			@break
+
+			@case('switch')
+				<x-narsil::blocks.input.input-switch
+					:element="$element"
+					:id="$id"
+					:name="$name"
+					:value="$value"
+				/>
+			@break
+
+			@case('table')
+				<x-narsil::blocks.input.input-table
+					:element="$element"
+					:id="$id"
+					:input="$input"
+					:languages="$languages"
 					:value="$value"
 				/>
 			@break
@@ -204,82 +271,38 @@
 				@endif
 			@break
 
-			@case('array')
-				<x-narsil::blocks.input.input-array
-					:element="$element"
-					:id="$id"
-					:input="$input"
-					:languages="$languages"
-					:value="$value"
-				/>
-			@break
-
-			@case('table')
-				<x-narsil::blocks.input.input-table
-					:element="$element"
-					:id="$id"
-					:input="$input"
-					:languages="$languages"
-					:value="$value"
-				/>
-			@break
-
 			@case('tree')
 				<x-narsil::blocks.input.input-tree
 					:id="$id"
+					:menu="$input->menu ?? []"
+					:menu-label="$input->menuLabel"
 					:name="$name"
 					:root-exclusive="$input->rootExclusive ?? false"
 					:value="$value"
 				/>
 			@break
 
-			@case('relations')
-				<x-narsil::blocks.input.input-relations
-					:element="$element"
-					:id="$id"
-					:input="$input"
-					:languages="$languages"
-					:value="$value"
-				/>
-			@break
-
 			@default
-				@if ($type === 'password')
-					<x-narsil::blocks.input.input-password
+				@if ($translatable)
+					<x-narsil::blocks.input.input-text
 						:element="$element"
 						:id="$id"
 						:input="$input"
 						:name="$name"
-					/>
-				@elseif ($type === 'file')
-					<x-narsil::blocks.input.input-file
-						:element="$element"
-						:id="$id"
-						:input="$input"
-						:name="$name"
+						:translatable="true"
+						:type="$type"
+						:value="$value"
+						x-model="translationValues[fieldLanguage]"
 					/>
 				@else
-					@if ($translatable)
-						<x-narsil::blocks.input.input-text
-							:element="$element"
-							:id="$id"
-							:input="$input"
-							:name="$name"
-							:translatable="true"
-							:type="$type"
-							:value="$value"
-							x-model="translationValues[fieldLanguage]"
-						/>
-					@else
-						<x-narsil::blocks.input.input-text
-							:element="$element"
-							:id="$id"
-							:input="$input"
-							:name="$name"
-							:type="$type"
-							:value="$value"
-						/>
-					@endif
+					<x-narsil::blocks.input.input-text
+						:element="$element"
+						:id="$id"
+						:input="$input"
+						:name="$name"
+						:type="$type"
+						:value="$value"
+					/>
 				@endif
 		@endswitch
 	@endif

@@ -9,7 +9,6 @@ namespace Narsil\Base\Http\Controllers\Settings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Narsil\Base\Contracts\Requests\SettingsFormRequest;
-use Narsil\Base\Enums\AbilityEnum;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Http\Controllers\RedirectController;
 use Narsil\Base\Models\Setting;
@@ -28,13 +27,11 @@ class SettingsUpdateController extends RedirectController
      */
     public function __invoke(SettingsFormRequest $request): RedirectResponse
     {
-        $this->authorize(AbilityEnum::UPDATE, new Setting());
-
         DB::transaction(function () use ($request): void
         {
-            foreach ($request->validated() as $handle => $value)
+            foreach ($request->validated() as $key => $value)
             {
-                Setting::setValue($handle, (string) $value);
+                Setting::setValue($key, (string) $value);
             }
         });
 

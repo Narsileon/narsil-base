@@ -10,7 +10,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Narsil\Base\Contracts\Requests\UserBookmarkFormRequest;
 use Narsil\Base\Http\Controllers\RedirectController;
-use Narsil\Base\Http\Requests\UserBookmarkRequest;
 use Narsil\Base\Models\Users\UserBookmark;
 
 #endregion
@@ -20,7 +19,7 @@ class UserBookmarkStoreController extends RedirectController
     #region PUBLIC METHODS
 
     /**
-     * @param UserBookmarkRequest $request
+     * @param UserBookmarkFormRequest $request
      *
      * @return RedirectResponse
      */

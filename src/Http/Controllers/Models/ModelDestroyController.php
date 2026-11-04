@@ -7,8 +7,7 @@ namespace Narsil\Base\Http\Controllers\Models;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelDestroyRequest;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
@@ -23,11 +22,11 @@ final class ModelDestroyController extends ModelController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelDestroyRequest $request
      *
      * @return RedirectResponse
      */
-    public function __invoke(Request $request): RedirectResponse
+    public function __invoke(ModelDestroyRequest $request): RedirectResponse
     {
         $definition = $this->getDefinition($request);
         $definitionService = app(ModelDefinitionService::class);
@@ -35,8 +34,6 @@ final class ModelDestroyController extends ModelController
             $definition,
             $request->route($definitionService->parameter($definition)),
         );
-
-        $this->authorize(AbilityEnum::DELETE, $model);
 
         app(ModelHookService::class)
             ->run($model, ModelHookEventEnum::BEFORE_DESTROY, new ModelHookContext(

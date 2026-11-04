@@ -20,7 +20,7 @@ type AlpineWithMorph = typeof Alpine & {
   morph?: (from: HTMLElement, to: HTMLElement) => void;
 };
 
-export default function registerAlpineForm(alpine: typeof Alpine): void {
+function registerAlpineForm(alpine: typeof Alpine): void {
   alpine.data("narsilForm", (): FormState => ({
     formDirty: false,
     loading: false,
@@ -117,3 +117,5 @@ export default function registerAlpineForm(alpine: typeof Alpine): void {
     },
   }));
 }
+
+export default registerAlpineForm;

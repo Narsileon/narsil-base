@@ -42,6 +42,28 @@ final class ModelDefinitionService
     #region PUBLIC METHODS
 
     /**
+     * @param string $route
+     *
+     * @return ModelDefinition|null
+     */
+    public function findRoute(string $route): ?ModelDefinition
+    {
+        $resolved = null;
+
+        foreach ($this->narsil->modelDefinitions() as $registeredModel => $definition)
+        {
+            $instance = app($definition);
+
+            if ($instance instanceof ModelDefinition && $instance->model() === $registeredModel && $instance->route() === $route)
+            {
+                $resolved = $instance;
+            }
+        }
+
+        return $resolved;
+    }
+
+    /**
      * @param ModelDefinition $definition
      *
      * @return string
@@ -84,13 +106,20 @@ final class ModelDefinitionService
     public function resolveModel(ModelDefinition $definition, mixed $value): Model
     {
         $model = $definition->model();
-        $prototype = new $model();
-        $instance = $prototype->resolveRouteBindingQuery($prototype->newQuery(), $value)
-            ->first();
-
-        if (!$instance)
+        if ($value instanceof $model)
         {
-            abort(404);
+            $instance = $value;
+        }
+        else
+        {
+            $prototype = new $model();
+            $instance = $prototype->resolveRouteBindingQuery($prototype->newQuery(), $value)
+                ->first();
+
+            if (!$instance)
+            {
+                abort(404);
+            }
         }
 
         return $instance;
@@ -103,24 +132,14 @@ final class ModelDefinitionService
      */
     public function resolveRoute(string $route): ModelDefinition
     {
-        $model = null;
+        $definition = $this->findRoute($route);
 
-        foreach ($this->narsil->modelDefinitions() as $registeredModel => $definition)
-        {
-            $instance = app($definition);
-
-            if ($instance instanceof ModelDefinition && $instance->route() === $route)
-            {
-                $model = $registeredModel;
-            }
-        }
-
-        if (!$model)
+        if (!$definition)
         {
             throw new InvalidArgumentException("No model definition is registered for route [$route].");
         }
 
-        return $this->resolve($model);
+        return $definition;
     }
 
     /**

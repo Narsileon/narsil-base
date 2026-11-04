@@ -62,18 +62,18 @@ class CheckboxInputData extends InputData
     final public const OPTIONS = 'options';
 
     /**
-     * The name of the "value path" attribute.
-     *
-     * @var string
-     */
-    final public const VALUE_PATH = 'valuePath';
-
-    /**
      * The name of the "type" attribute.
      *
      * @var string
      */
     final public const TYPE = 'checkbox';
+
+    /**
+     * The name of the "value path" attribute.
+     *
+     * @var string
+     */
+    final public const VALUE_PATH = 'valuePath';
 
     #endregion
 

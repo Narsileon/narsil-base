@@ -9,7 +9,8 @@ namespace Narsil\Base\Http\Controllers\Users\Sessions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Narsil\Base\Http\Requests\SessionFormRequest;
+use Narsil\Base\Contracts\Requests\SessionFormRequest;
+use Narsil\Base\Http\Requests\SessionFormRequest as BaseSessionFormRequest;
 use Narsil\Base\Models\User;
 use Narsil\Base\Models\Users\Session;
 
@@ -20,7 +21,7 @@ class SessionController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param SessionFormRequest $request
      *
      * @return RedirectResponse
      */
@@ -28,12 +29,7 @@ class SessionController
     {
         $user = Auth::user();
 
-        if (!$user)
-        {
-            abort(401);
-        }
-
-        $type = $request->validated(SessionFormRequest::TYPE);
+        $type = $request->validated(BaseSessionFormRequest::TYPE);
 
         return match ($type)
         {

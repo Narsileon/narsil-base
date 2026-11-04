@@ -6,8 +6,8 @@ namespace Narsil\Base\Http\Controllers\Users\Bookmarks;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Narsil\Base\Contracts\Requests\UserBookmarkIndexRequest;
 use Narsil\Base\Http\Collections\UserBookmarkCollection;
 use Narsil\Base\Models\User;
 
@@ -18,11 +18,11 @@ class UserBookmarkIndexController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param UserBookmarkIndexRequest $request
      *
      * @return UserBookmarkCollection
      */
-    public function __invoke(Request $request): UserBookmarkCollection
+    public function __invoke(UserBookmarkIndexRequest $request): UserBookmarkCollection
     {
         $userBookmarks = Auth::user()->{User::RELATION_BOOKMARKS};
 

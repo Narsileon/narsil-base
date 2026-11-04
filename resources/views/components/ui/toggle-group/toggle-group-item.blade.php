@@ -1,4 +1,6 @@
 @php
+	use Illuminate\Support\Js;
+
 	$sizeClasses = match ($size) {
 	    'sm' => 'h-8 min-w-8 px-1.5',
 	    'lg' => 'h-10 min-w-10 px-2.5',
@@ -19,9 +21,9 @@
 	        'type' => 'button',
 	    ]) }}
 	aria-pressed="false"
-	x-bind:aria-pressed="selected === {{ Illuminate\Support\Js::from($value) }}"
-	x-bind:data-state="selected === {{ Illuminate\Support\Js::from($value) }} ? 'on' : 'off'"
-	x-on:click="selected = {{ Illuminate\Support\Js::from($value) }}; $dispatch('{{ $changeEvent }}', { value: {{ Illuminate\Support\Js::from($value) }} })"
+	x-bind:aria-pressed="selected === {{ Js::from($value) }}"
+	x-bind:data-state="selected === {{ Js::from($value) }} ? 'on' : 'off'"
+	x-on:click="selected = {{ Js::from($value) }}; $dispatch('{{ $changeEvent }}', { value: {{ Js::from($value) }} })"
 >
 	{{ $slot }}
 </button>

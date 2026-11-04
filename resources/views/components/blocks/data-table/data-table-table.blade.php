@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Js;
+@endphp
+
 <x-narsil::ui.table.table-wrapper
 	{{ $attributes->twMerge('min-h-0 grow') }}
 >
@@ -74,7 +78,7 @@
 					class="cursor-pointer"
 					x-bind:role="editUrl ? 'link' : null"
 					x-bind:tabindex="editUrl ? 0 : -1"
-					x-data="{ editUrl: {{ Illuminate\Support\Js::from($editUrls[$index] ?? null) }} }"
+					x-data="{ editUrl: {{ Js::from($editUrls[$index] ?? null) }} }"
 					x-on:click="if (!editUrl || $event.target.closest('button, a, input, select, textarea')) return; Livewire.navigate(editUrl)"
 					x-on:keydown.enter="if (!editUrl || $event.target.closest('button, a, input, select, textarea')) return; Livewire.navigate(editUrl)"
 				>
@@ -120,7 +124,7 @@
 					class="cursor-pointer"
 					x-bind:role="createUrl ? 'link' : null"
 					x-bind:tabindex="createUrl ? 0 : -1"
-					x-data="{ createUrl: {{ Illuminate\Support\Js::from($createUrl) }} }"
+					x-data="{ createUrl: {{ Js::from($createUrl) }} }"
 					x-on:click="if (createUrl) Livewire.navigate(createUrl)"
 					x-on:keydown.enter="if (createUrl) Livewire.navigate(createUrl)"
 				>

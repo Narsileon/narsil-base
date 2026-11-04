@@ -1,19 +1,11 @@
 # Structure
 
-Base provides shared Laravel behavior and UI used throughout the workspace.
-
 ```text
 .  # Narsil Base root
 ├── database/  # Database files
 │   └── migrations/  # Database migrations
 ├── docs/  # Documentation
-│   ├── commands/  # Command documentation
-│   │   ├── index.md  # Command index
-│   │   ├── narsil-skills.md  # Narsil Skills check and fix commands
-│   │   ├── phpunit.md  # PHPUnit commands
-│   │   └── pint.md  # PHP formatting commands
-│   ├── index.md  # Documentation index
-│   └── structure.md  # Root structure reference
+│   └── commands/  # Command documentation
 ├── lang/  # Translations
 │   ├── de/  # German translations
 │   ├── en/  # English translations
@@ -34,9 +26,7 @@ Base provides shared Laravel behavior and UI used throughout the workspace.
 │   │       ├── resource-modal/  # Resource creation modal behavior
 │   │       ├── rich-text-editor/  # Rich text editor behavior
 │   │       ├── sortable/  # Shared sorting controller and feature variants
-│   │       ├── theme/  # Theme selection and transitions
-│   │       ├── register-components.ts  # Lazy component registration
-│   │       └── register-stores.ts  # Shared store registration
+│   │       └── theme/  # Theme selection and transitions
 │   └── views/  # Blade views
 │       ├── components/  # Blade component categories
 │       │   ├── blocks/  # Feature blocks
@@ -105,9 +95,12 @@ Base provides shared Laravel behavior and UI used throughout the workspace.
 │   │   └── Tables/  # Table contract implementations
 │   ├── Interfaces/  # Application interfaces
 │   ├── Jobs/  # Background jobs
-│   ├── Livewire/  # Livewire components
+│   ├── Livewire/  # Livewire feature namespace
+│   │   ├── Components/  # Livewire components
+│   │   └── Forms/  # Livewire forms
 │   ├── Models/  # Eloquent models
 │   │   ├── Caches/  # Caches models
+│   │   ├── Forms/  # Abstract form definition models
 │   │   ├── Jobs/  # Jobs models
 │   │   ├── Policies/  # Eloquent authorization models
 │   │   ├── Storages/  # Storages models
@@ -116,7 +109,8 @@ Base provides shared Laravel behavior and UI used throughout the workspace.
 │   ├── Policies/  # Eloquent model policies
 │   ├── Providers/  # Laravel service providers
 │   ├── Services/  # Application services
-│   │   └── Ai/  # AI services
+│   │   ├── Ai/  # AI services
+│   │   └── Assets/  # Asset services
 │   ├── Support/  # Application support code
 │   │   └── Facades/  # Service facades
 │   ├── Traits/  # Shared traits

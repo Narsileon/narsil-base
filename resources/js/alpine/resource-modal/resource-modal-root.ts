@@ -1,6 +1,6 @@
 import type Alpine from "alpinejs";
 
-export default function registerResourceModal(alpine: typeof Alpine): void {
+function registerResourceModal(alpine: typeof Alpine): void {
   alpine.data("narsilResourceModal", function () {
     let controller: AbortController | null = null;
 
@@ -16,6 +16,7 @@ export default function registerResourceModal(alpine: typeof Alpine): void {
           this.html = "";
         }
       },
+
       destroy() {
         controller?.abort();
       },
@@ -60,7 +61,12 @@ export default function registerResourceModal(alpine: typeof Alpine): void {
           const result = await response.json();
 
           if (!response.ok) {
-            this.error = Object.values(result.errors ?? {}).flat().join(" ") || result.message || response.statusText;
+            this.error =
+              Object.values(result.errors ?? {})
+                .flat()
+                .join(" ") ||
+              result.message ||
+              response.statusText;
           } else {
             this.$dispatch("resource-created", { id: result.id });
             this.dialogOpen = false;
@@ -75,3 +81,5 @@ export default function registerResourceModal(alpine: typeof Alpine): void {
     };
   });
 }
+
+export default registerResourceModal;

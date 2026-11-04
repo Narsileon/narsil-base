@@ -15,6 +15,7 @@
 								@switch ($type)
 									@case('success')
 										<x-narsil::ui.icon.icon-root
+											class="text-constructive"
 											name="fa-regular-circle-check"
 										/>
 									@break
@@ -27,6 +28,7 @@
 
 									@case('error')
 										<x-narsil::ui.icon.icon-root
+											class="text-destructive"
 											name="fa-regular-circle-xmark"
 										/>
 									@break

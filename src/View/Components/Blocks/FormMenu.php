@@ -29,9 +29,11 @@ final class FormMenu extends Component
     {
         $this->actionsOnly = $actionsOnly;
         $this->deleteUrl = $this->resolveUrl($routes, $id, 'destroy');
+        $this->replicateUrl = $this->resolveUrl($routes, $id, 'replicate');
+        $this->replicateFormId = $this->getActionFormId($this->replicateUrl, 'replicate');
         $this->unpublishUrl = $this->resolveUrl($routes, $id, 'unpublish');
-        $this->hasActions = $this->deleteUrl !== null || $this->unpublishUrl !== null;
-        $this->unpublishFormId = $this->getUnpublishFormId($this->unpublishUrl);
+        $this->hasActions = $this->deleteUrl !== null || $this->replicateUrl !== null || $this->unpublishUrl !== null;
+        $this->unpublishFormId = $this->getActionFormId($this->unpublishUrl, 'unpublish');
     }
 
     #endregion
@@ -52,6 +54,16 @@ final class FormMenu extends Component
      * @var boolean
      */
     public readonly bool $hasActions;
+
+    /**
+     * @var string|null
+     */
+    public readonly ?string $replicateFormId;
+
+    /**
+     * @var string|null
+     */
+    public readonly ?string $replicateUrl;
 
     /**
      * @var string|null
@@ -81,16 +93,17 @@ final class FormMenu extends Component
 
     /**
      * @param string|null $url
+     * @param string $action
      *
      * @return string|null
      */
-    private function getUnpublishFormId(?string $url): ?string
+    private function getActionFormId(?string $url, string $action): ?string
     {
         $id = null;
 
         if ($url)
         {
-            $id = 'narsil-unpublish-' . Str::substr(sha1($url), 0, 12);
+            $id = 'narsil-' . $action . '-' . Str::substr(sha1($url), 0, 12);
         }
 
         return $id;

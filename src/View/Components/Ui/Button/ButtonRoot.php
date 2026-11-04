@@ -20,6 +20,7 @@ final class ButtonRoot extends Component
      * @param mixed $size
      * @param mixed $type
      * @param mixed $variant
+     * @param string|null $href
      *
      * @return void
      */
@@ -27,9 +28,11 @@ final class ButtonRoot extends Component
         bool $asChild = false,
         mixed $size = 'default',
         mixed $type = 'button',
-        mixed $variant = 'primary'
+        mixed $variant = 'primary',
+        ?string $href = null
     ) {
         $this->asChild = $asChild;
+        $this->href = $href;
         $this->size = $size;
         $this->type = $type;
         $this->variant = $variant;
@@ -43,6 +46,11 @@ final class ButtonRoot extends Component
      * @var boolean
      */
     public readonly bool $asChild;
+
+    /**
+     * @var string|null
+     */
+    public readonly ?string $href;
 
     /**
      * @var mixed

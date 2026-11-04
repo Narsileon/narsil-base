@@ -26,6 +26,7 @@
 						:sidebar="$sidebar"
 						:steps="$steps"
 					>
+						{{ $toolbar ?? '' }}
 						<x-narsil::ui.form.form-save
 							:form-id="$form->id ?? 'fa-solid-clipboard-list'"
 							:has-model="$hasModel"
@@ -47,6 +48,7 @@
 						<div
 							class="flex items-center gap-2"
 						>
+							{{ $toolbar ?? '' }}
 							<x-narsil::ui.form.form-save
 								:form-id="$form->id ?? 'fa-solid-clipboard-list'"
 								:has-model="$hasModel"

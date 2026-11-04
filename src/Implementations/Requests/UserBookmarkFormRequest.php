@@ -6,8 +6,8 @@ namespace Narsil\Base\Implementations\Requests;
 
 #region USE
 
-use Illuminate\Foundation\Http\FormRequest;
 use Narsil\Base\Contracts\Requests\UserBookmarkFormRequest as Contract;
+use Narsil\Base\Implementations\FormRequest;
 use Narsil\Base\Models\Users\UserBookmark;
 use Narsil\Base\Validation\FormRule;
 
@@ -16,6 +16,17 @@ use Narsil\Base\Validation\FormRule;
 class UserBookmarkFormRequest extends FormRequest implements Contract
 {
     #region PUBLIC METHODS
+
+    /**
+     * {@inheritDoc}
+     */
+    public function authorize(): bool
+    {
+        $bookmark = $this->route('userBookmark');
+
+        return $this->user() !== null
+            && (!$bookmark || $bookmark->{UserBookmark::USER_ID} === $this->user()->getAuthIdentifier());
+    }
 
     /**
      * {@inheritDoc}

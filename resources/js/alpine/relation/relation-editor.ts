@@ -9,7 +9,7 @@ function getWire(context: unknown): RelationEditorWire {
   return (context as { $wire: RelationEditorWire }).$wire;
 }
 
-export default function registerRelationEditor(alpine: typeof Alpine): void {
+function registerRelationEditor(alpine: typeof Alpine): void {
   alpine.data("narsilRelationEditor", function () {
     return {
       busy: false,
@@ -42,3 +42,5 @@ export default function registerRelationEditor(alpine: typeof Alpine): void {
     };
   });
 }
+
+export default registerRelationEditor;

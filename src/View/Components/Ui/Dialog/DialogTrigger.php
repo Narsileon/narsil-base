@@ -13,6 +13,38 @@ use Illuminate\View\Component;
 
 final class DialogTrigger extends Component
 {
+    #region CONSTRUCTOR
+
+    /**
+     * @param mixed $size
+     * @param mixed $variant
+     *
+     * @return void
+     */
+    public function __construct(
+        mixed $size = 'default',
+        mixed $variant = 'primary'
+    ) {
+        $this->size = $size;
+        $this->variant = $variant;
+    }
+
+    #endregion
+
+    #region PROPERTIES
+
+    /**
+     * @var mixed
+     */
+    public readonly mixed $size;
+
+    /**
+     * @var mixed
+     */
+    public readonly mixed $variant;
+
+    #endregion
+
     #region PUBLIC METHODS
 
     /**

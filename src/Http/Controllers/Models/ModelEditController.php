@@ -6,9 +6,8 @@ namespace Narsil\Base\Http\Controllers\Models;
 
 #region USE
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelEditRequest;
 use Narsil\Base\Enums\RequestMethodEnum;
 use Narsil\Base\Services\ModelDefinitionService;
 use Narsil\Base\Services\ModelService;
@@ -20,11 +19,11 @@ final class ModelEditController extends ModelRenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelEditRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(ModelEditRequest $request): View
     {
         $definition = $this->getDefinition($request);
         $definitionService = app(ModelDefinitionService::class);
@@ -33,7 +32,6 @@ final class ModelEditController extends ModelRenderController
             $request->route($definitionService->parameter($definition)),
         );
 
-        $this->authorize(AbilityEnum::UPDATE, $model);
         $model->loadMissing($definition->editWith());
 
         if (method_exists($model, 'loadMissingCreatorAndEditor'))

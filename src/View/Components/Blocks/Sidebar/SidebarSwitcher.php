@@ -31,6 +31,7 @@ final class SidebarSwitcher extends Component
     ) {
         $this->items = $items;
         $this->name = $name;
+        $this->displayItems = $this->resolveItems();
 
         if ($label !== null)
         {
@@ -45,6 +46,11 @@ final class SidebarSwitcher extends Component
     #endregion
 
     #region PROPERTIES
+
+    /**
+     * @var Collection
+     */
+    public readonly Collection $displayItems;
 
     /**
      * @var mixed
@@ -76,6 +82,25 @@ final class SidebarSwitcher extends Component
     #endregion
 
     #region PRIVATE METHODS
+
+    /**
+     * @return Collection
+     */
+    private function resolveItems(): Collection
+    {
+        $currentId = match ($this->name)
+        {
+            'base' => 'home',
+            default => $this->name,
+        };
+
+        return Collection::make($this->items)
+            ->sortBy(function ($item) use ($currentId): int
+            {
+                return (int) (Arr::get($item, 'id') !== $currentId);
+            })
+            ->values();
+    }
 
     /**
      * @return string

@@ -199,6 +199,8 @@ return [
         'accept' => 'accept',
         'address' => 'address',
         'alt' => 'alt',
+        'aspect_ratio' => 'aspect ratio',
+        'caption' => 'caption',
         'autoComplete' => 'auto complete',
         'avatar' => 'avatar',
         'city' => 'city',

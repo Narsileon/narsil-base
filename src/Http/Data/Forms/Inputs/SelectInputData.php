@@ -82,18 +82,18 @@ class SelectInputData extends InputData
     final public const PLACEHOLDER = 'placeholder';
 
     /**
-     * The name of the "render label" attribute.
-     *
-     * @var string
-     */
-    final public const RENDER_LABEL = 'renderLabel';
-
-    /**
      * The name of the "reload" attribute.
      *
      * @var string
      */
     final public const RELOAD = 'reload';
+
+    /**
+     * The name of the "render label" attribute.
+     *
+     * @var string
+     */
+    final public const RENDER_LABEL = 'renderLabel';
 
     /**
      * The name of the "type" attribute.

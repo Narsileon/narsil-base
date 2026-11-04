@@ -9,6 +9,7 @@ namespace Narsil\Base\Providers;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
@@ -25,6 +26,13 @@ use Narsil\Base\Actions\CreateNewUser;
 use Narsil\Base\Actions\ResetUserPassword;
 use Narsil\Base\Actions\UpdateUserPassword;
 use Narsil\Base\Actions\UpdateUserProfileInformation;
+use Narsil\Base\Contracts\Requests\Fortify\ConfirmPasswordRequest;
+use Narsil\Base\Contracts\Requests\Fortify\ForgotPasswordRequest;
+use Narsil\Base\Contracts\Requests\Fortify\LoginRequest;
+use Narsil\Base\Contracts\Requests\Fortify\RegisterRequest;
+use Narsil\Base\Contracts\Requests\Fortify\ResetPasswordRequest;
+use Narsil\Base\Contracts\Requests\Fortify\TwoFactorChallengeRequest;
+use Narsil\Base\Contracts\Requests\Fortify\VerifyEmailRequest;
 use Narsil\Base\Http\Controllers\Fortify\ConfirmPasswordController;
 use Narsil\Base\Http\Controllers\Fortify\ForgotPasswordController;
 use Narsil\Base\Http\Controllers\Fortify\LoginController;
@@ -105,37 +113,37 @@ final class FortifyServiceProvider extends ServiceProvider
         Fortify::confirmPasswordView(function ()
         {
             return app(ConfirmPasswordController::class)
-                ->__invoke(request());
+                ->__invoke(app(ConfirmPasswordRequest::class));
         });
         Fortify::loginView(function ()
         {
             return app(LoginController::class)
-                ->__invoke(request());
+                ->__invoke(app(LoginRequest::class));
         });
         Fortify::registerView(function ()
         {
             return app(RegisterController::class)
-                ->__invoke(request());
+                ->__invoke(app(RegisterRequest::class));
         });
         Fortify::requestPasswordResetLinkView(function ()
         {
             return app(ForgotPasswordController::class)
-                ->__invoke(request());
+                ->__invoke(app(ForgotPasswordRequest::class));
         });
         Fortify::resetPasswordView(function ()
         {
             return app(ResetPasswordController::class)
-                ->__invoke(request());
+                ->__invoke(app(ResetPasswordRequest::class));
         });
         Fortify::twoFactorChallengeView(function ()
         {
             return app(TwoFactorChallengeController::class)
-                ->__invoke(request());
+                ->__invoke(app(TwoFactorChallengeRequest::class));
         });
         Fortify::verifyEmailView(function ()
         {
             return app(VerifyEmailController::class)
-                ->__invoke(request());
+                ->__invoke(app(VerifyEmailRequest::class));
         });
     }
 
@@ -151,8 +159,15 @@ final class FortifyServiceProvider extends ServiceProvider
              */
             public function toResponse($request)
             {
+                $route = 'narsil.home';
+
+                if (Route::has('dashboard'))
+                {
+                    $route = 'dashboard';
+                }
+
                 return redirect()
-                    ->intended(route('dashboard'))
+                    ->intended(route($route))
                     ->with('success', trans('narsil::toasts.success.logged_in'));
             }
         });
@@ -188,8 +203,15 @@ final class FortifyServiceProvider extends ServiceProvider
              */
             public function toResponse($request)
             {
+                $route = 'narsil.home';
+
+                if (Route::has('dashboard'))
+                {
+                    $route = 'dashboard';
+                }
+
                 return redirect()
-                    ->intended(route('dashboard'))
+                    ->intended(route($route))
                     ->with('success', trans('narsil::toasts.success_password.confirmed'));
             }
         });

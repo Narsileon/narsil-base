@@ -35,7 +35,6 @@
 	};
 
 	$buttonAttributes = $attributes;
-	$href = $buttonAttributes->get('href');
 
 	if ($asChild && $href !== null) {
 	    $buttonAttributes = $buttonAttributes->except('href');

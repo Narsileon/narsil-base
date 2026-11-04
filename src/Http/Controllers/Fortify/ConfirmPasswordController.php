@@ -7,8 +7,8 @@ namespace Narsil\Base\Http\Controllers\Fortify;
 #region USE
 
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 use Narsil\Base\Contracts\Forms\Fortify\ConfirmPasswordForm;
+use Narsil\Base\Contracts\Requests\Fortify\ConfirmPasswordRequest;
 use Narsil\Base\Http\Controllers\RenderController;
 
 #endregion
@@ -18,11 +18,11 @@ class ConfirmPasswordController extends RenderController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ConfirmPasswordRequest $request
      *
      * @return View
      */
-    public function __invoke(Request $request): View
+    public function __invoke(ConfirmPasswordRequest $request): View
     {
         $form = $this->getForm();
 

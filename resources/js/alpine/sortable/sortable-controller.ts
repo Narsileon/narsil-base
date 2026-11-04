@@ -8,6 +8,7 @@ export type SortableConfig = {
 
 type SortableController = {
   order: string[];
+  canMoveById(id: string | number, direction: number): boolean;
   getItemsContainer(): HTMLElement | null;
   getItemsRoot(): HTMLElement;
   getRows(): HTMLElement[];
@@ -19,11 +20,19 @@ type SortableController = {
   syncOrder(): void;
 };
 
-export default function sortable(
+function sortable(
   config: SortableConfig,
 ): Alpine.AlpineComponent<SortableController> {
   return {
     order: [],
+    canMoveById(id, direction) {
+      const ids = this.getMoveIds(id);
+      const index = ids.indexOf(String(id));
+      const next = index + direction;
+
+      return index >= 0 && next >= 0 && next < ids.length;
+    },
+
     getItemsContainer() {
       const reference = this.$refs[config.itemsRef] as HTMLElement | undefined;
 
@@ -33,15 +42,19 @@ export default function sortable(
         null
       );
     },
+
     getItemsRoot() {
       return this.getItemsContainer() ?? this.$root;
     },
+
     getMoveIds(_id) {
       return this.order;
     },
+
     getRowId(row) {
       return row.getAttribute(config.idAttribute ?? "data-sortable-item") ?? "";
     },
+
     getRows() {
       return Array.from(
         this.getItemsRoot().querySelectorAll<HTMLElement>(config.itemSelector),
@@ -49,6 +62,7 @@ export default function sortable(
         return !row.classList.contains("sortable-fallback");
       });
     },
+
     moveById(id, direction) {
       const rows = this.getRows();
       const ids = this.getMoveIds(id);
@@ -70,6 +84,7 @@ export default function sortable(
         }
       }
     },
+
     restoreOrder(order) {
       const container = this.getItemsRoot();
       const rows = new Map(
@@ -84,11 +99,15 @@ export default function sortable(
         }
       });
     },
+
     sync() {
       this.syncOrder();
     },
+
     syncOrder() {
       this.order = this.getRows().map((row) => this.getRowId(row));
     },
   };
 }
+
+export default sortable;

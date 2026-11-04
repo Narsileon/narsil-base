@@ -7,7 +7,6 @@ namespace Narsil\Base\Http\Controllers\TanStackTables;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Narsil\Base\Contracts\Requests\TanStackTableFormRequest;
@@ -20,7 +19,7 @@ class TanStackTableLoadController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param TanStackTableFormRequest $request
      *
      * @return RedirectResponse
      */

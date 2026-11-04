@@ -40,7 +40,7 @@ type RichTextEditorState = {
   undo: () => void;
 };
 
-export default function registerRichTextEditor(alpine: typeof Alpine): void {
+function registerRichTextEditor(alpine: typeof Alpine): void {
   alpine.data("narsilRichTextEditor", (config: RichTextEditorConfig) => {
     let editor: Editor | null = null;
 
@@ -315,3 +315,5 @@ export default function registerRichTextEditor(alpine: typeof Alpine): void {
     return state;
   });
 }
+
+export default registerRichTextEditor;

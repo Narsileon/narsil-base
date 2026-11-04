@@ -7,8 +7,7 @@ namespace Narsil\Base\Http\Controllers\Models;
 #region USE
 
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Narsil\Base\Enums\AbilityEnum;
+use Narsil\Base\Contracts\Requests\ModelFormRequest;
 use Narsil\Base\Enums\ModelEventEnum;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
@@ -23,11 +22,11 @@ final class ModelUpdateController extends ModelStoreController
     #region PUBLIC METHODS
 
     /**
-     * @param Request $request
+     * @param ModelFormRequest $request
      *
      * @return RedirectResponse
      */
-    public function __invoke(Request $request): RedirectResponse
+    public function __invoke(ModelFormRequest $request): RedirectResponse
     {
         $definition = $this->getDefinition($request);
         $definitionService = app(ModelDefinitionService::class);
@@ -36,7 +35,6 @@ final class ModelUpdateController extends ModelStoreController
             $request->route($definitionService->parameter($definition)),
         );
 
-        $this->authorize(AbilityEnum::UPDATE, $model);
         $request->route()->setParameter($definitionService->parameter($definition), $model);
 
         $attributes = $this->validate($request, $definition->request());

@@ -13,6 +13,7 @@ use Illuminate\Support\Fluent;
 use Illuminate\Support\Str;
 use Locale;
 use Narsil\Base\Contracts\Form as Contract;
+use Narsil\Base\Enums\LocaleEnum;
 use Narsil\Base\Http\Data\Forms\FieldStepData;
 use Narsil\Base\Http\Data\OptionData;
 use Narsil\Base\Narsil;
@@ -32,7 +33,7 @@ abstract class Form extends Fluent implements Contract
     {
         $this->set('model', $model);
 
-        $defaultLanguage = Config::get('app.locale', 'en');
+        $defaultLanguage = Config::get('app.locale', LocaleEnum::ENGLISH->value);
         $languages = app(Narsil::class)->getLocales();
 
         $this

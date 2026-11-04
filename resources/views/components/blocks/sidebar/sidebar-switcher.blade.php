@@ -18,11 +18,14 @@
 		</span>
 	</x-narsil::ui.dropdown-menu.dropdown-menu-trigger>
 	<x-narsil::ui.dropdown-menu.dropdown-menu-portal>
-		<x-narsil::ui.dropdown-menu.dropdown-menu-positioner>
+		<x-narsil::ui.dropdown-menu.dropdown-menu-positioner
+			:offset="-41"
+		>
 			<x-narsil::ui.dropdown-menu.dropdown-menu-popup>
-				@foreach ($items as $item)
+				@foreach ($displayItems as $item)
 					<x-narsil::ui.dropdown-menu.dropdown-menu-item
 						:href="route($item['route'], $item['parameters'] ?? [])"
+						class="gap-2 px-1 font-medium"
 						wire:navigate
 					>
 						<span

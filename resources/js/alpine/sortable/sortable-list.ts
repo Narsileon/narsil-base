@@ -52,6 +52,20 @@ function rebaseBuilderPaths(
         attribute.value = attribute.value
           .replaceAll(oldName, newName)
           .replace(idPattern, newId);
+
+        if (attribute.name === "name") {
+          const cropName = (name: string): string =>
+            name.replace(/^(?:content|__BUILDER_NAME__)(?=\[)/, "image_crops");
+          const oldCropName = cropName(oldName);
+          const newCropName = cropName(newName);
+
+          if (oldCropName !== oldName && newCropName !== newName) {
+            attribute.value = attribute.value.replaceAll(
+              oldCropName,
+              newCropName,
+            );
+          }
+        }
       }
     });
   });
@@ -61,21 +75,62 @@ function rebaseBuilderPaths(
   });
 }
 
-export default function registerSortableList(alpine: typeof Alpine): void {
+function registerSortableList(alpine: typeof Alpine): void {
   alpine.data("narsilSortableList", (config: SortableListConfig) => ({
     ...sortable(config),
     initialized: false,
-    add(blockId?: string, placeholderId?: string): void {
-      let templateSelector = config.templateSelector;
+    templateError: "",
+    templateLoading: false,
+    add: async function (
+      blockId?: string,
+      placeholderId?: string,
+    ): Promise<void> {
+      let { templateSelector } = config;
 
       if (blockId) {
-        templateSelector = `template[data-builder-template="${blockId}"]`;
+        templateSelector = `:scope > template[data-builder-template="${CSS.escape(blockId)}"]`;
       }
 
       const template =
         this.$root.querySelector<HTMLTemplateElement>(templateSelector);
 
       if (!template) {
+        return;
+      }
+
+      const templateUrl = template.dataset.builderTemplateUrl;
+
+      if (templateUrl && !template.content.firstElementChild) {
+        if (this.templateLoading) {
+          return;
+        }
+
+        this.templateError = "";
+        this.templateLoading = true;
+
+        try {
+          const response = await fetch(templateUrl, {
+            credentials: "same-origin",
+            headers: {
+              Accept: "text/html",
+              "X-Requested-With": "XMLHttpRequest",
+            },
+          });
+
+          if (!response.ok || response.redirected) {
+            throw new Error(response.statusText);
+          }
+
+          template.innerHTML = await response.text();
+        } catch {
+          this.templateError = this.$root.dataset.builderTemplateError ?? "";
+          return;
+        } finally {
+          this.templateLoading = false;
+        }
+      }
+
+      if (!this.$root.isConnected) {
         return;
       }
 
@@ -100,7 +155,23 @@ export default function registerSortableList(alpine: typeof Alpine): void {
       const index = items.querySelectorAll(config.itemSelector).length;
       const uuid = crypto.randomUUID();
 
-      this.replaceTemplateValues(item, index, uuid);
+      if (templateUrl) {
+        rebaseBuilderPaths(
+          item,
+          "__BUILDER_NAME__[__BUILDER_PATH__]",
+          this.$root.getAttribute("data-builder-name") ?? config.prefix,
+          "__BUILDER_NAME__.__BUILDER_PATH__",
+          this.$root.getAttribute("data-builder-path") ?? config.idPrefix ?? "",
+        );
+      }
+
+      this.replaceTemplateValues(
+        item,
+        index,
+        uuid,
+        templateUrl ? "__BUILDER_INDEX_0__" : config.indexToken,
+        templateUrl ? "__BUILDER_UUID_0__" : config.uuidToken,
+      );
 
       let placeholder: HTMLElement | null = null;
 
@@ -146,11 +217,13 @@ export default function registerSortableList(alpine: typeof Alpine): void {
       alpine.initTree(item as Alpine.ElementWithXAttributes);
       this.sync();
     },
-    init(): void {
+
+    init: function (): void {
       this.sync();
       this.initialized = true;
     },
-    reindex(): void {
+
+    reindex: function (): void {
       if (config.keepEmptyContainer) {
         const prefix =
           this.$root.getAttribute("data-builder-name") ?? config.prefix;
@@ -217,7 +290,8 @@ export default function registerSortableList(alpine: typeof Alpine): void {
           });
       });
     },
-    remove(item: Element): void {
+
+    remove: function (item: Element): void {
       const items = this.getItemsContainer();
 
       if (config.keepEmptyContainer && items) {
@@ -245,7 +319,8 @@ export default function registerSortableList(alpine: typeof Alpine): void {
         items.remove();
       }
     },
-    removeById(id: string): void {
+
+    removeById: function (id: string): void {
       const item = this.getRows().find(
         (candidate) => candidate.getAttribute("data-sortable-item") === id,
       );
@@ -254,7 +329,14 @@ export default function registerSortableList(alpine: typeof Alpine): void {
         this.remove(item);
       }
     },
-    replaceTemplateValues(root: ParentNode, index: number, uuid: string): void {
+
+    replaceTemplateValues: function (
+      root: ParentNode,
+      index: number,
+      uuid: string,
+      indexToken: string,
+      uuidToken: string,
+    ): void {
       const nodes = Array.from(root.querySelectorAll("*"));
 
       if (root instanceof Element) {
@@ -264,16 +346,23 @@ export default function registerSortableList(alpine: typeof Alpine): void {
       nodes.forEach((node) => {
         Array.from(node.attributes).forEach((attribute) => {
           attribute.value = attribute.value
-            .replaceAll(config.indexToken, String(index))
-            .replaceAll(config.uuidToken, uuid);
+            .replaceAll(indexToken, String(index))
+            .replaceAll(uuidToken, uuid);
         });
       });
 
       root.querySelectorAll("template").forEach((template) => {
-        this.replaceTemplateValues(template.content, index, uuid);
+        this.replaceTemplateValues(
+          template.content,
+          index,
+          uuid,
+          indexToken,
+          uuidToken,
+        );
       });
     },
-    sync(): void {
+
+    sync: function (): void {
       this.syncOrder();
       this.reindex();
       this.syncBuilderPlaceholders();
@@ -284,7 +373,8 @@ export default function registerSortableList(alpine: typeof Alpine): void {
         );
       }
     },
-    syncBuilderPlaceholders(): void {
+
+    syncBuilderPlaceholders: function (): void {
       if (!config.keepEmptyContainer) {
         return;
       }
@@ -334,7 +424,11 @@ export default function registerSortableList(alpine: typeof Alpine): void {
         items.append(tail);
       }
     },
-    updateBuilderPlaceholder(root: ParentNode, itemId: string): void {
+
+    updateBuilderPlaceholder: function (
+      root: ParentNode,
+      itemId: string,
+    ): void {
       root
         .querySelectorAll<HTMLElement>("[data-builder-block-id]")
         .forEach((element) => {
@@ -348,3 +442,5 @@ export default function registerSortableList(alpine: typeof Alpine): void {
     },
   }));
 }
+
+export default registerSortableList;

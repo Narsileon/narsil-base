@@ -25,7 +25,7 @@ type SortableTreeConfig = {
   rootExclusive: boolean;
 };
 
-export default function registerSortableTree(alpine: typeof Alpine): void {
+function registerSortableTree(alpine: typeof Alpine): void {
   alpine.data("narsilSortableTree", (config: SortableTreeConfig) => ({
     ...sortable({
       itemsRef: "items",
@@ -71,6 +71,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
         this.appendInputs(item.id, `${itemName}[children]`, container);
       });
     },
+
     getDragStartX(event: Event | undefined, item: HTMLElement): number {
       const pointerX = this.getPointerX(event);
 
@@ -83,9 +84,11 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return bounds.left + bounds.width / 2;
     },
+
     getItem(id: unknown): TreeItem | undefined {
       return this.items.find((item) => String(item.id) === String(id));
     },
+
     getItemDepth(id: unknown, fallback: number): number {
       if (
         this.activeId !== null &&
@@ -97,6 +100,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return this.getItem(id)?.depth ?? fallback;
     },
+
     getLabel(label?: TreeLabel): string {
       if (label && typeof label === "object") {
         return (
@@ -109,9 +113,11 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return label ?? "";
     },
+
     getMoveIds(id: string | number): string[] {
       return this.getSiblingIds(id);
     },
+
     getPointerX(event?: Event): number {
       const pointer = event as (MouseEvent & Partial<TouchEvent>) | undefined;
       const point =
@@ -119,6 +125,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return point?.clientX ?? 0;
     },
+
     getProjection(): TreeProjection {
       const reordered = this.getRows()
         .map((row) => String(row.dataset.treeItem))
@@ -183,6 +190,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return this.normalizeProjection(projection);
     },
+
     getSiblingIds(id: unknown): string[] {
       const item = this.getItem(id);
 
@@ -199,6 +207,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
         );
       });
     },
+
     isCanceled(event: TreeSortEvent): boolean {
       const originalEvent = event?.originalEvent;
 
@@ -209,6 +218,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
           (originalEvent as DragEvent).dataTransfer?.dropEffect === "none")
       );
     },
+
     isDescendant(id: unknown, ancestorId: unknown): boolean {
       let item = this.getItem(id);
 
@@ -222,6 +232,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return false;
     },
+
     normalizeProjection(projection: TreeProjection): TreeProjection {
       const parent = this.getItem(projection.parentId);
 
@@ -251,6 +262,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       return projection;
     },
+
     resetDrag(): void {
       if (this.dragCancelHandler) {
         document.removeEventListener("keydown", this.dragCancelHandler);
@@ -274,6 +286,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
       this.projectedDepth = null;
       this.projectedParentId = null;
     },
+
     submitDelete(): void {
       const form = document.createElement("form");
       const token =
@@ -295,11 +308,13 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
       document.body.appendChild(form);
       form.submit();
     },
+
     sync(): void {
       this.syncOrder();
       this.syncHierarchy();
       this.syncInputs();
     },
+
     syncHierarchy(): void {
       const rows = new Map(
         this.getRows().map((row) => [String(row.dataset.treeItem), row]),
@@ -320,6 +335,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
       visit(null, 0);
       this.syncOrder();
     },
+
     syncInputs(): void {
       const container = this.$refs.input;
       container.replaceChildren();
@@ -336,6 +352,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
 
       this.appendInputs(null, this.name, container);
     },
+
     syncTree(): void {
       this.syncOrder();
       const activeItem = this.getItem(this.activeId);
@@ -350,6 +367,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
       this.syncInputs();
       this.resetDrag();
     },
+
     treeSortConfig() {
       return {
         onChoose: (event: TreeSortEvent) => {
@@ -415,6 +433,7 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
         },
       };
     },
+
     updateDragProjection(event?: Event): void {
       if (this.activeId !== null && !this.dragCanceled) {
         if (event) {
@@ -428,3 +447,5 @@ export default function registerSortableTree(alpine: typeof Alpine): void {
     },
   }));
 }
+
+export default registerSortableTree;
