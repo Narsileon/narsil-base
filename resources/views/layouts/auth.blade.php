@@ -1,7 +1,15 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+	use Illuminate\Support\Str;
 	use Narsil\Base\Enums\RequestMethodEnum;
 	use Narsil\Base\Enums\ThemeEnum;
 	use Narsil\Base\Models\Users\UserConfiguration;
+
+	#endregion
+
 @endphp
 
 <!DOCTYPE
@@ -10,7 +18,7 @@
 <html
 	data-color="{{ session(UserConfiguration::COLOR, $defaultColor) }}"
 	data-theme="{{ session(UserConfiguration::THEME, ThemeEnum::SYSTEM->value) }}"
-	lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+	lang="{{ Str::replace('_', '-', app()->getLocale()) }}"
 	style="--radius: {{ session(UserConfiguration::RADIUS, $defaultRadius) }}rem;"
 >
 
@@ -69,7 +77,7 @@
 			<x-narsil::blocks.sidebar.sidebar-root
 				:name="$sidebarName"
 				:navigation="$navigation"
-				:sidebar="data_get($navigation, 'sidebars.' . $sidebarName, [])"
+				:sidebar="Arr::get($navigation, 'sidebars.' . $sidebarName, [])"
 			/>
 		@endif
 		<main
@@ -102,12 +110,12 @@
 								orientation="vertical"
 							/>
 							<x-narsil::blocks.breadcrumb.breadcrumb-root
-								:breadcrumb="data_get($navigation, 'breadcrumb', [])"
+								:breadcrumb="Arr::get($navigation, 'breadcrumb', [])"
 								class="grow pl-2 md:pl-0"
 							/>
 						@endif
 						<x-narsil::blocks.bookmarks.bookmarks-root
-							:breadcrumb="data_get($navigation, 'breadcrumb', [])"
+							:breadcrumb="Arr::get($navigation, 'breadcrumb', [])"
 						/>
 					@else
 						<x-narsil::ui.logo.logo-root>
@@ -123,10 +131,10 @@
 							class="hover:bg-accent hover:text-primary focus-visible:ring-ring inline-flex size-9 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2"
 						>
 							<x-narsil::ui.avatar.avatar-root>
-								@if (data_get($auth, 'avatar'))
+								@if (Arr::get($auth, 'avatar'))
 									<x-narsil::ui.avatar.avatar-image
 										:src="$auth->avatar"
-										alt="{{ data_get($auth, 'full_name', 'User') }}"
+										alt="{{ Arr::get($auth, 'full_name', 'User') }}"
 									/>
 								@endif
 								<x-narsil::ui.avatar.avatar-fallback>

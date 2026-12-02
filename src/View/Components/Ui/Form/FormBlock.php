@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Ui\Form;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -33,16 +34,16 @@ final class FormBlock extends Component
         mixed $options = [],
         ?string $model = null,
     ) {
-        $fieldsetBaseId = $baseId ?? data_get($fieldset, 'id');
-        $virtual = data_get($fieldset, 'virtual') === true;
-        $fieldsetElements = data_get($fieldset, 'elements', []);
+        $fieldsetBaseId = $baseId ?? Arr::get($fieldset, 'id', $fieldset->id ?? null);
+        $virtual = Arr::get($fieldset, 'virtual', $fieldset->virtual ?? null) === true;
+        $fieldsetElements = Arr::get($fieldset, 'elements', $fieldset->elements ?? []);
         $elements = $this->getElements($fieldsetBaseId, $virtual, $fieldsetElements, $formData);
 
         $this->baseId = $baseId;
-        $this->collapsible = (bool) data_get($fieldset, 'collapsible', false);
+        $this->collapsible = (bool) Arr::get($fieldset, 'collapsible', $fieldset->collapsible ?? false);
         $this->fieldset = $fieldset;
         $this->fieldsetBaseId = $fieldsetBaseId;
-        $this->fieldsetLabel = data_get($fieldset, 'label', '');
+        $this->fieldsetLabel = Arr::get($fieldset, 'label', $fieldset->label ?? '');
         $this->elements = $elements;
         $this->formData = $formData;
         $this->languages = $languages;
@@ -145,15 +146,15 @@ final class FormBlock extends Component
 
         foreach ($fieldsetElements as $fieldsetElement)
         {
-            $elementId = data_get($fieldsetElement, 'id');
+            $elementId = Arr::get($fieldsetElement, 'id', $fieldsetElement->id ?? null);
             $elementVirtualId = $virtual ? $elementId : "$fieldsetBaseId.$elementId";
-            $nestedElements = data_get($fieldsetElement, 'elements');
+            $nestedElements = Arr::get($fieldsetElement, 'elements', $fieldsetElement->elements ?? null);
 
             $elements[] = [
                 'element' => $fieldsetElement,
                 'id' => $elementVirtualId,
                 'isFieldset' => is_iterable($nestedElements),
-                'value' => data_get($formData, $elementVirtualId),
+                'value' => Arr::get($formData, $elementVirtualId),
             ];
         }
 

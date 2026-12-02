@@ -1,7 +1,17 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <x-narsil::ui.alert-dialog.alert-dialog-root
 	:open="$open"
 >
-	@if (trim((string) $slot) !== '')
+	@if (Str::trim((string) $slot) !== '')
 		<x-narsil::ui.alert-dialog.alert-dialog-trigger>
 			{{ $slot }}
 		</x-narsil::ui.alert-dialog.alert-dialog-trigger>

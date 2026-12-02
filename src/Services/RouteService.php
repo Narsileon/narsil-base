@@ -6,6 +6,7 @@ namespace Narsil\Base\Services;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
@@ -44,7 +45,7 @@ abstract class RouteService
             'update' => "$slug.update",
         ];
 
-        $names = array_filter($names, function ($name)
+        $names = Arr::where($names, function ($name)
         {
             return Route::has($name);
         });
@@ -59,7 +60,7 @@ abstract class RouteService
             $names['parameter'] = collect($routeParameters)
                 ->reject(function ($parameter) use ($parameters)
                 {
-                    return array_key_exists($parameter, $parameters);
+                    return Arr::exists($parameters, $parameter);
                 })
                 ->last() ?? 'id';
         }

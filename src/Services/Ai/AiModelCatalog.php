@@ -7,6 +7,7 @@ namespace Narsil\Base\Services\Ai;
 #region USE
 
 use Composer\InstalledVersions;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -32,7 +33,7 @@ final class AiModelCatalog
      */
     public function hasProvider(string $provider): bool
     {
-        return array_key_exists($this->catalogProviderId($provider), $this->catalog());
+        return Arr::exists($this->catalog(), $this->catalogProviderId($provider));
     }
 
     /**
@@ -67,12 +68,12 @@ final class AiModelCatalog
      */
     public function providerIds(): array
     {
-        return array_map(
+        return Arr::map(
+            $this->providerOptions(),
             function (array $option): string
             {
                 return $option['value'];
             },
-            $this->providerOptions(),
         );
     }
 
@@ -119,7 +120,7 @@ final class AiModelCatalog
     {
         $providerId = $this->catalogProviderId($provider);
         $models = $this->catalog()[$providerId]['models'] ?? [];
-        $search = Str::lower(trim($search));
+        $search = Str::lower(Str::trim($search));
         $options = [];
 
         if (is_array($models))

@@ -30,7 +30,11 @@ final class AssetStoreHook implements ModelHook
 
         if ($file instanceof UploadedFile)
         {
-            $context->attributes = array_merge($context->attributes, app(AssetFileService::class)->store($file));
+            $storedAttributes = app(AssetFileService::class)->store($file);
+
+            $context->attributes = collect($context->attributes)
+                ->merge($storedAttributes)
+                ->all();
         }
         elseif (
             $context->model instanceof Asset
@@ -55,11 +59,15 @@ final class AssetStoreHook implements ModelHook
 
                 if ($dimensions)
                 {
-                    $attributes = array_merge($attributes, $dimensions);
+                    $attributes = collect($attributes)
+                        ->merge($dimensions)
+                        ->all();
                 }
             }
 
-            $context->attributes = array_merge($context->attributes, $attributes);
+            $context->attributes = collect($context->attributes)
+                ->merge($attributes)
+                ->all();
         }
     }
 

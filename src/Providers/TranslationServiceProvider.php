@@ -20,6 +20,10 @@ final class TranslationServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadTranslationsFrom(__DIR__ . '/../../lang', 'narsil');
+
+        $this->publishes([
+            __DIR__ . '/../../lang' => lang_path('vendor/narsil'),
+        ], 'narsil-lang');
     }
 
     #endregion

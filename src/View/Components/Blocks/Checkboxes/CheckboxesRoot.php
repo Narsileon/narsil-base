@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Checkboxes;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -101,7 +102,7 @@ final class CheckboxesRoot extends Component
 
         foreach ((array) $options as $option)
         {
-            $optionValue = data_get($option, 'value');
+            $optionValue = Arr::get($option, 'value', $option->value ?? null);
             $optionValues = is_array($optionValue) ? $optionValue : [$optionValue];
 
             foreach ($optionValues as $value)
@@ -134,10 +135,10 @@ final class CheckboxesRoot extends Component
 
         foreach ($values as $value)
         {
-            $value = data_get(
-                $value,
+            $value = Arr::get(
+                Arr::accessible($value) ? $value : (array) $value,
                 'id',
-                data_get($value, 'uuid', $value),
+                Arr::get($value, 'uuid', $value->uuid ?? $value),
             );
             $value = (string) $value;
 
@@ -167,8 +168,8 @@ final class CheckboxesRoot extends Component
         foreach ($options as $option)
         {
             $normalizedOptions[] = [
-                'label' => data_get($option, 'label', ''),
-                'value' => data_get($option, 'value'),
+                'label' => Arr::get($option, 'label', $option->label ?? ''),
+                'value' => Arr::get($option, 'value', $option->value ?? null),
             ];
         }
 

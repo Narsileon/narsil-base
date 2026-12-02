@@ -72,7 +72,9 @@ final class TableDefinition
      */
     public function columns(): array
     {
-        return array_values($this->columns);
+        return collect($this->columns)
+            ->values()
+            ->all();
     }
 
     /**

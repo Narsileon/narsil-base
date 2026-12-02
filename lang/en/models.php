@@ -12,6 +12,7 @@ use Narsil\Base\Models\Storages\Asset;
 use Narsil\Base\Models\User;
 use Narsil\Base\Models\Users\UserBookmark;
 use Narsil\Base\Models\Users\UserConfiguration;
+use Narsil\Base\Models\ValidationRule;
 
 #endregion
 
@@ -23,5 +24,6 @@ return [
     Setting::TABLE => 'setting|settings',
     User::TABLE => 'user|users',
     UserBookmark::TABLE => 'bookmark|bookmarks',
+    ValidationRule::TABLE => 'validation rule|validation rules',
     UserConfiguration::TABLE => 'settings|settings',
 ];

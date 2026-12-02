@@ -6,6 +6,7 @@ namespace Narsil\Base\Helpers;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
@@ -74,7 +75,11 @@ abstract class Translator
         {
             $namespaces = Lang::getLoader()->namespaces();
 
-            return array_filter(array_keys($namespaces), function ($namespace)
+            $namespaceNames = collect($namespaces)
+                ->keys()
+                ->all();
+
+            return Arr::where($namespaceNames, function ($namespace)
             {
                 return Str::contains($namespace, 'narsil');
             });

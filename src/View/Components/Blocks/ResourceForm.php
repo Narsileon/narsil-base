@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 use Narsil\Base\Http\Data\Forms\FormStepData;
 
@@ -17,21 +18,21 @@ final class ResourceForm extends Component
     #region CONSTRUCTOR
 
     /**
-     * @param mixed $formData
+     * @param array<string,mixed> $formData
      * @param mixed $form
      *
      * @return void
      */
     public function __construct(
-        mixed $formData,
+        array $formData,
         mixed $form,
     ) {
         $steps = $this->getSteps($form);
 
         $this->formData = $formData;
         $this->form = $form;
-        $this->hasModel = data_get($formData, 'id') !== null;
-        $this->hasBlameData = data_get($formData, 'created_at') || data_get($formData, 'updated_at');
+        $this->hasModel = Arr::get($formData, 'id') !== null;
+        $this->hasBlameData = Arr::get($formData, 'created_at') || Arr::get($formData, 'updated_at');
         $this->sidebar = $this->getSidebar($steps);
         $this->sidebarElements = $this->getSidebarElements($this->sidebar, $formData);
         $this->steps = $this->getStandardSteps($steps);
@@ -47,9 +48,9 @@ final class ResourceForm extends Component
     public readonly mixed $form;
 
     /**
-     * @var mixed
+     * @var array<string,mixed>
      */
-    public readonly mixed $formData;
+    public readonly array $formData;
 
     /**
      * @var boolean
@@ -115,13 +116,13 @@ final class ResourceForm extends Component
 
     /**
      * @param mixed $sidebar
-     * @param mixed $formData
+     * @param array<string,mixed> $formData
      *
      * @return array<int,array<string,mixed>>
      */
-    private function getSidebarElements(mixed $sidebar, mixed $formData): array
+    private function getSidebarElements(mixed $sidebar, array $formData): array
     {
-        $elements = data_get($sidebar, 'elements', []);
+        $elements = Arr::get($sidebar, 'elements', $sidebar->elements ?? []);
         $sidebarElements = [];
 
         if (!is_iterable($elements))
@@ -131,10 +132,10 @@ final class ResourceForm extends Component
 
         foreach ($elements as $element)
         {
-            $elementId = data_get($element, 'id');
+            $elementId = Arr::get($element, 'id', $element->id ?? null);
             $sidebarElements[] = [
                 'element' => $element,
-                'value' => data_get($formData, $elementId),
+                'value' => Arr::get($formData, $elementId),
             ];
         }
 
@@ -164,7 +165,7 @@ final class ResourceForm extends Component
      */
     private function getSteps(mixed $form): array
     {
-        $steps = data_get($form, 'steps', []);
+        $steps = Arr::get($form, 'steps', $form->steps ?? []);
 
         return is_array($steps) ? $steps : [];
     }

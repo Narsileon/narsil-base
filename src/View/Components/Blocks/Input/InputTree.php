@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Input;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -104,7 +105,7 @@ final class InputTree extends Component
 
         foreach ($items as $item)
         {
-            if (!is_array($item) || !array_key_exists('id', $item))
+            if (!is_array($item) || !Arr::exists($item, 'id'))
             {
                 continue;
             }

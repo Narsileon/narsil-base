@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Input;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -41,7 +42,9 @@ final class InputTable extends Component
 
         if (is_array($value))
         {
-            $rows = array_values($value);
+            $rows = collect($value)
+                ->values()
+                ->all();
         }
 
         $rowData = $this->getRowData($rows, $input);
@@ -142,13 +145,14 @@ final class InputTable extends Component
 
         foreach ($rows as $index => $row)
         {
-            $rowUuids[$index] = data_get($row, 'uuid', 'row-' . $index);
+            $rowUuids[$index] = Arr::get($row, 'uuid', $row->uuid ?? 'row-' . $index);
 
             foreach ($input->columns ?? [] as $column)
             {
                 $columnId = $column->id;
-                $defaultValue = data_get($column, 'input.defaultValue');
-                $rowValues[$index][$columnId] = data_get($row, $columnId, $defaultValue);
+                $columnInput = Arr::get($column, 'input', $column->input ?? null);
+                $defaultValue = Arr::get($columnInput, 'defaultValue', $columnInput->defaultValue ?? null);
+                $rowValues[$index][$columnId] = Arr::get(Arr::accessible($row) ? $row : (array) $row, $columnId, $defaultValue);
             }
         }
 

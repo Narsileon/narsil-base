@@ -66,7 +66,7 @@ final class ModelRouteRegistrar
     {
         foreach ($this->narsil->modelDefinitions() as $model => $_definitionClass)
         {
-            if ($namespace && !str_starts_with($model, $namespace))
+            if ($namespace && !Str::startsWith($model, $namespace))
             {
                 continue;
             }

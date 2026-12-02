@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <div
 	{{ $attributes->twMerge('grid gap-4') }}
 >
@@ -16,7 +26,7 @@
 					@if ($labelFor) for="{{ $labelFor }}" @endif
 					class="font-medium"
 				>
-					{{ ucfirst(trans('narsil::validation.attributes.' . $id)) }}
+					{{ Str::ucfirst(trans('narsil::validation.attributes.' . $id)) }}
 				</label>
 				@if ($type === 'select')
 					<x-narsil::blocks.input.input-select

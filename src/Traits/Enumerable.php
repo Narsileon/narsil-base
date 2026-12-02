@@ -6,6 +6,7 @@ namespace Narsil\Base\Traits;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Narsil\Base\Http\Data\OptionData;
 
 #endregion
@@ -37,10 +38,10 @@ trait Enumerable
      */
     public static function values(): array
     {
-        return array_map(function ($case)
+        return Arr::map(self::cases(), function ($case)
         {
             return $case->value;
-        }, self::cases());
+        });
     }
 
     #endregion

@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <x-narsil::ui.form.form-field
 	:element="$element"
 	:id="$id"
@@ -157,7 +167,7 @@
 							:required="$element->required ?? false"
 							:value="$option->value"
 						>
-							{{ strip_tags($option->label) }}
+							{{ Str::of($option->label)->stripTags()->toString() }}
 						</x-narsil::ui.radio-group.radio-group-item>
 					@endforeach
 				</x-narsil::ui.radio-group.radio-group-root>

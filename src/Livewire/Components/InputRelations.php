@@ -68,12 +68,12 @@ final class InputRelations extends Component
     public function addOption(string $path, int $groupIndex, string $value): void
     {
         $configuration = $this->configurationAt($path);
-        $group = data_get($configuration, 'options.' . $groupIndex);
-        $option = collect(data_get($group, 'options', []))->firstWhere('value', $value);
+        $group = Arr::get($configuration, 'options.' . $groupIndex);
+        $option = collect(Arr::get($group, 'options', []))->firstWhere('value', $value);
         abort_unless($group && $option, 422);
         $items = $this->itemsAt($path);
-        $identifier = data_get($option, 'identifier');
-        abort_if(data_get($configuration, 'unique') && collect($items)->contains('identifier', $identifier), 422);
+        $identifier = Arr::get($option, 'identifier');
+        abort_if(Arr::get($configuration, 'unique') && collect($items)->contains('identifier', $identifier), 422);
         $valueKey = $group['optionValue'];
         $handle = $option['value'];
         $suffix = 1;
@@ -85,8 +85,8 @@ final class InputRelations extends Component
 
         $items[] = [
             'uuid' => (string) Str::uuid(),
-            'icon' => data_get($option, 'icon'),
-            'id' => data_get($option, 'id'),
+            'icon' => Arr::get($option, 'icon'),
+            'id' => Arr::get($option, 'id'),
             'identifier' => $identifier,
             $group['optionLabel'] => $option['label'],
             $valueKey => $handle,
@@ -113,8 +113,8 @@ final class InputRelations extends Component
     public function edit(string $path, ?string $uuid = null): void
     {
         $configuration = $this->configurationAt($path);
-        abort_unless(data_get($configuration, 'form'), 422);
-        abort_if($uuid === null && !data_get($configuration, 'intermediate'), 422);
+        abort_unless(Arr::get($configuration, 'form'), 422);
+        abort_if($uuid === null && !Arr::get($configuration, 'intermediate'), 422);
         $item = [];
 
         if ($uuid !== null)
@@ -153,8 +153,8 @@ final class InputRelations extends Component
     public function refreshOptions(string $path, int $groupIndex, string|int $id): void
     {
         $configuration = $this->configurationAt($path);
-        $group = data_get($configuration, 'options.' . $groupIndex);
-        $route = data_get($group, 'routes.create');
+        $group = Arr::get($configuration, 'options.' . $groupIndex);
+        $route = Arr::get($group, 'routes.create');
         abort_unless($route, 422);
         $definition = app(ModelDefinitionService::class)->resolveRoute(Str::beforeLast($route, '.'));
         $modelClass = $definition->model();
@@ -168,26 +168,38 @@ final class InputRelations extends Component
         }
 
         $option = [
-            'icon' => data_get($data, 'icon'),
+            'icon' => Arr::get($data, 'icon'),
             'id' => $model->getKey(),
-            'identifier' => data_get($data, 'identifier'),
-            'label' => data_get($data, $group['optionLabel']),
-            'value' => data_get($data, $group['optionValue']),
+            'identifier' => Arr::get($data, 'identifier'),
+            'label' => Arr::get($data, $group['optionLabel']),
+            'value' => Arr::get($data, $group['optionValue']),
         ];
         $prefix = '';
 
         if ($path !== '')
         {
-            foreach (array_chunk(explode('.', $path), 2) as $segment)
+            $segments = explode('.', $path);
+            $pairs = collect($segments)
+                ->chunk(2, preserveKeys: false)
+                ->map->all();
+
+            foreach ($pairs as $segment)
             {
                 $prefix .= 'intermediate.relation.input.';
             }
         }
 
         $key = $prefix . 'options.' . $groupIndex . '.options';
-        $options = collect(data_get($this->configuration, $key, []))->keyBy('identifier');
+        $configuredOptions = Arr::get($this->configuration, $key, []);
+        $options = collect($configuredOptions)
+            ->keyBy('identifier');
+
         $options[$option['identifier']] = $option;
-        data_set($this->configuration, $key, $options->values()->all());
+        $updatedOptions = $options
+            ->values()
+            ->all();
+
+        Arr::set($this->configuration, $key, $updatedOptions);
     }
 
     /**
@@ -218,7 +230,7 @@ final class InputRelations extends Component
         {
             $configuration = $this->configurationAt($this->editor['path']);
             $editorForm = json_decode(json_encode($configuration['form'], JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
-            $editorLanguages = data_get($configuration, 'form.languages', $editorLanguages);
+            $editorLanguages = Arr::get($configuration, 'form.languages', $editorLanguages);
         }
 
         return view('narsil::livewire.input-relations.root', [
@@ -244,10 +256,10 @@ final class InputRelations extends Component
         {
             return $items->has($uuid);
         }), 422);
-        $this->putItems($path, array_map(function (string $uuid) use ($items): array
+        $this->putItems($path, Arr::map($order, function (string $uuid) use ($items): array
         {
             return $items[$uuid];
-        }, $order));
+        }));
     }
 
     /**
@@ -264,25 +276,25 @@ final class InputRelations extends Component
         $item = $this->editor['item'];
         $rules = [];
 
-        foreach ($this->formFields(data_get($configuration, 'form.steps', [])) as $field)
+        foreach ($this->formFields(Arr::get($configuration, 'form.steps', [])) as $field)
         {
             $id = $field['id'];
-            $value = data_get($submitted, $id, data_get($field, 'input.defaultValue'));
+            $value = Arr::get($submitted, $id, Arr::get($field, 'input.defaultValue'));
 
-            if (in_array(data_get($field, 'input.type'), ['array', 'table', 'relations'], true) && !$value)
+            if (in_array(Arr::get($field, 'input.type'), ['array', 'table', 'relations'], true) && !$value)
             {
                 $value = [];
             }
 
-            data_set($item, $id, $value);
+            Arr::set($item, $id, $value);
 
-            if (data_get($field, 'required'))
+            if (Arr::get($field, 'required'))
             {
                 $ruleKey = $id;
 
-                if (data_get($field, 'translatable'))
+                if (Arr::get($field, 'translatable'))
                 {
-                    $ruleKey .= '.' . data_get($configuration, 'form.defaultLanguage', app()->getLocale());
+                    $ruleKey .= '.' . Arr::get($configuration, 'form.defaultLanguage', app()->getLocale());
                 }
 
                 $rules[$ruleKey] = [
@@ -295,12 +307,12 @@ final class InputRelations extends Component
         Validator::make($item, $rules)->validate();
 
         $group = $this->itemGroup($configuration, $item);
-        $valueKey = data_get($group, 'optionValue', 'handle');
-        $identifier = data_get($item, $valueKey);
+        $valueKey = Arr::get($group, 'optionValue', 'handle');
+        $identifier = Arr::get($item, $valueKey);
         $items = $this->itemsAt($path);
         $duplicate = collect($items)->contains(function (array $other) use ($identifier, $valueKey): bool
         {
-            return $other['uuid'] !== $this->editor['uuid'] && (string) data_get($other, $valueKey) === (string) $identifier;
+            return $other['uuid'] !== $this->editor['uuid'] && (string) Arr::get($other, $valueKey) === (string) $identifier;
         });
 
         if ($duplicate || !is_scalar($identifier) || (string) $identifier === '')
@@ -369,15 +381,15 @@ final class InputRelations extends Component
         $sourceConfiguration = $this->configurationAt($from);
         $targetConfiguration = $this->configurationAt($to);
         abort_unless($from !== $to && $sourceConfiguration === $targetConfiguration, 422);
-        abort_if(data_get($targetConfiguration, 'intermediate'), 422);
+        abort_if(Arr::get($targetConfiguration, 'intermediate'), 422);
         $source = $this->itemsAt($from);
         $target = $this->itemsAt($to);
         $item = collect($source)->firstWhere('uuid', $uuid);
         abort_unless($item && $position >= 0 && $position <= count($target), 422);
-        $valueKey = data_get($this->itemGroup($targetConfiguration, $item), 'optionValue', 'handle');
-        abort_if(collect($target)->contains($valueKey, data_get($item, $valueKey)), 422);
-        abort_if(data_get($targetConfiguration, 'unique') && collect($target)->contains('identifier', data_get($item, 'identifier')), 422);
-        $source = array_values(array_filter($source, function (array $other) use ($uuid): bool
+        $valueKey = Arr::get($this->itemGroup($targetConfiguration, $item), 'optionValue', 'handle');
+        abort_if(collect($target)->contains($valueKey, Arr::get($item, $valueKey)), 422);
+        abort_if(Arr::get($targetConfiguration, 'unique') && collect($target)->contains('identifier', Arr::get($item, 'identifier')), 422);
+        $source = array_values(Arr::where($source, function (array $other) use ($uuid): bool
         {
             return $other['uuid'] !== $uuid;
         }));
@@ -405,12 +417,16 @@ final class InputRelations extends Component
             $segments = explode('.', $path);
             abort_unless(count($segments) % 2 === 0, 422);
 
-            foreach (array_chunk($segments, 2) as [$index, $relation])
+            $pairs = collect($segments)
+                ->chunk(2, preserveKeys: false)
+                ->map->all();
+
+            foreach ($pairs as [$index, $relation])
             {
                 abort_unless(ctype_digit($index) && isset($items[(int) $index]), 422);
-                abort_unless($relation === data_get($configuration, 'intermediate.relation.id'), 422);
-                $items = data_get($items, $index . '.' . $relation, []) ?? [];
-                $configuration = data_get($configuration, 'intermediate.relation.input', []);
+                abort_unless($relation === Arr::get($configuration, 'intermediate.relation.id'), 422);
+                $items = Arr::get($items, $index . '.' . $relation, []) ?? [];
+                $configuration = Arr::get($configuration, 'intermediate.relation.input', []);
             }
         }
 
@@ -434,7 +450,11 @@ final class InputRelations extends Component
             }
             else
             {
-                $fields = array_merge($fields, $this->formFields($element['elements'] ?? []));
+                $elementFields = $this->formFields($element['elements'] ?? []);
+
+                $fields = collect($fields)
+                    ->merge($elementFields)
+                    ->all();
             }
         }
 
@@ -457,7 +477,11 @@ final class InputRelations extends Component
 
             if (is_array($value))
             {
-                $fields = array_merge($fields, $this->hiddenFields($value, $name));
+                $nestedFields = $this->hiddenFields($value, $name);
+
+                $fields = collect($fields)
+                    ->merge($nestedFields)
+                    ->all();
             }
             else
             {
@@ -499,13 +523,13 @@ final class InputRelations extends Component
      */
     private function itemGroup(array $configuration, array $item): array
     {
-        $group = data_get($configuration, 'intermediate');
+        $group = Arr::get($configuration, 'intermediate');
 
         if (!$group)
         {
-            $group = collect(data_get($configuration, 'options', []))->first(function (array $option) use ($item): bool
+            $group = collect(Arr::get($configuration, 'options', []))->first(function (array $option) use ($item): bool
             {
-                return Str::startsWith((string) data_get($item, 'identifier'), $option['identifier'] . '-');
+                return Str::startsWith((string) Arr::get($item, 'identifier'), $option['identifier'] . '-');
             }) ?? [];
         }
 
@@ -523,7 +547,7 @@ final class InputRelations extends Component
 
         if ($path !== '')
         {
-            $items = data_get($items, $path, []) ?? [];
+            $items = Arr::get($items, $path, []) ?? [];
         }
 
         return $items;
@@ -539,12 +563,12 @@ final class InputRelations extends Component
     {
         $items = $this->itemsAt($path);
         $rows = [];
-        $relation = data_get($configuration, 'intermediate.relation');
+        $relation = Arr::get($configuration, 'intermediate.relation');
 
         foreach ($items as $index => $item)
         {
             $group = $this->itemGroup($configuration, $item);
-            $label = data_get($item, data_get($group, 'optionLabel', 'label'), '');
+            $label = Arr::get($item, Arr::get($group, 'optionLabel', 'label'), '');
 
             if (is_array($label))
             {
@@ -554,49 +578,49 @@ final class InputRelations extends Component
             $row = [
                 'uuid' => $item['uuid'],
                 'label' => $label,
-                'value' => data_get($item, data_get($group, 'optionValue', 'handle'), ''),
-                'icon' => data_get($item, 'icon'),
-                'width' => data_get($item, 'width', 100),
+                'value' => Arr::get($item, Arr::get($group, 'optionValue', 'handle'), ''),
+                'icon' => Arr::get($item, 'icon'),
+                'width' => Arr::get($item, 'width', 100),
                 'children' => null,
             ];
 
             if ($relation)
             {
-                $childPath = ltrim($path . '.' . $index . '.' . $relation['id'], '.');
+                $childPath = Str::ltrim($path . '.' . $index . '.' . $relation['id'], '.');
                 $row['children'] = $this->listView($childPath, $relation['input']);
             }
 
             $rows[] = $row;
         }
 
-        $groups = data_get($configuration, 'options', []);
+        $groups = Arr::get($configuration, 'options', []);
 
         foreach ($groups as &$group)
         {
             $group['createUrl'] = null;
 
-            if (data_get($group, 'routes.create'))
+            if (Arr::get($group, 'routes.create'))
             {
-                $group['createUrl'] = route($group['routes']['create'], data_get($group, 'routes.parameters', []));
+                $group['createUrl'] = route($group['routes']['create'], Arr::get($group, 'routes.parameters', []));
             }
 
-            if (data_get($configuration, 'unique'))
+            if (Arr::get($configuration, 'unique'))
             {
-                $group['options'] = array_values(array_filter($group['options'], function (array $option) use ($items): bool
+                $group['options'] = array_values(Arr::where($group['options'], function (array $option) use ($items): bool
                 {
-                    return !collect($items)->contains('identifier', data_get($option, 'identifier'));
+                    return !collect($items)->contains('identifier', Arr::get($option, 'identifier'));
                 }));
             }
         }
 
         return [
-            'columns' => data_get($configuration, 'columns', 2),
-            'editable' => (bool) data_get($configuration, 'form'),
+            'columns' => Arr::get($configuration, 'columns', 2),
+            'editable' => (bool) Arr::get($configuration, 'form'),
             'grid' => $relation !== null,
             'groups' => $groups,
             'path' => $path,
             'rows' => $rows,
-            'showValue' => !data_get($configuration, 'unique', false),
+            'showValue' => !Arr::get($configuration, 'unique', false),
         ];
     }
 
@@ -622,7 +646,7 @@ final class InputRelations extends Component
         {
             unset($item['base'], $item['pivot']);
             $item['uuid'] ??= (string) Str::uuid();
-            $relation = data_get($configuration, 'intermediate.relation');
+            $relation = Arr::get($configuration, 'intermediate.relation');
 
             if ($relation)
             {
@@ -630,7 +654,9 @@ final class InputRelations extends Component
             }
         }
 
-        return array_values($items);
+        return collect($items)
+            ->values()
+            ->all();
     }
 
     /**
@@ -652,7 +678,7 @@ final class InputRelations extends Component
         }
         else
         {
-            data_set($this->items, $path, $items);
+            Arr::set($this->items, $path, $items);
         }
     }
 

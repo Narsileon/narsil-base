@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
+@php
 	use Illuminate\Support\Js;
 @endphp
 
@@ -106,7 +116,7 @@
 										class="block truncate font-normal"
 										x-text="getLabel({{ Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
 									>
-										{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (array_values($item['label'])[0] ?? '') : $item['label'] ?? '' }}
+										{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (Arr::first($item['label']) ?? '') : $item['label'] ?? '' }}
 										(id: {{ $item['id'] }})
 									</span>
 								</a>
@@ -115,7 +125,7 @@
 									class="min-w-0 grow truncate font-normal"
 									x-text="getLabel({{ Js::from($item['label'] ?? '') }}) + ' (id: {{ $item['id'] }})'"
 								>
-									{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (array_values($item['label'])[0] ?? '') : $item['label'] ?? '' }}
+									{{ is_array($item['label'] ?? null) ? $item['label'][app()->getLocale()] ?? (Arr::first($item['label']) ?? '') : $item['label'] ?? '' }}
 									(id: {{ $item['id'] }})
 								</span>
 							@endif

@@ -122,8 +122,12 @@ final class InputAsset extends Component
      */
     private function getOptions(array $translationValues, mixed $value): array
     {
+        $translatedValues = collect($translationValues)
+            ->values()
+            ->all();
+
         return app(AssetOptionService::class)
-            ->selected([$value, ...array_values($translationValues)]);
+            ->selected([$value, ...$translatedValues]);
     }
 
     #endregion

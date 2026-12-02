@@ -7,6 +7,7 @@ namespace Narsil\Base\Implementations\Forms;
 #region USE
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Laravel\Ai\Ai;
 use Narsil\Base\Contracts\Forms\AiProviderForm as Contract;
 use Narsil\Base\Http\Data\Forms\FieldData;
@@ -69,7 +70,7 @@ class AiProviderForm extends Form implements Contract
             }
         }
 
-        if (!is_string($defaultModel) || trim($defaultModel) === '')
+        if (!is_string($defaultModel) || Str::trim($defaultModel) === '')
         {
             if ($selectedProvider === AiProvider::PROVIDER_GEMINI)
             {
@@ -87,7 +88,7 @@ class AiProviderForm extends Form implements Contract
 
         $modelOptions = $catalog->searchModels($selectedProvider);
 
-        if (is_string($defaultModel) && trim($defaultModel) !== '')
+        if (is_string($defaultModel) && Str::trim($defaultModel) !== '')
         {
             $savedModelExists = false;
 

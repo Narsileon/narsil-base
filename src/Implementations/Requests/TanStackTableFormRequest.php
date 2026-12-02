@@ -91,14 +91,15 @@ class TanStackTableFormRequest extends FormRequest implements Contract
     {
         $attributes = [];
 
-        foreach ([
-            TanStackTable::COLUMN_FILTERS,
-            TanStackTable::COLUMN_ORDER,
-            TanStackTable::COLUMN_VISIBILITY,
-            TanStackTable::ROW_SELECTION,
-            TanStackTable::SORTING,
-        ] as $key)
-        {
+        foreach (
+            [
+                TanStackTable::COLUMN_FILTERS,
+                TanStackTable::COLUMN_ORDER,
+                TanStackTable::COLUMN_VISIBILITY,
+                TanStackTable::ROW_SELECTION,
+                TanStackTable::SORTING,
+            ] as $key
+        ) {
             $value = $this->input($key);
 
             if (is_string($value))

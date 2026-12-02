@@ -8,6 +8,7 @@ namespace Narsil\Base\View\Components\Blocks\DataTable;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 #endregion
@@ -77,7 +78,7 @@ final class DataTableFilterForm extends Component
                 }
 
                 return [
-                    'label' => ucfirst((string) $header),
+                    'label' => Str::ucfirst((string) $header),
                     'value' => (string) Arr::get($column, 'id'),
                 ];
             })

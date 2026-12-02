@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Sidebar;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -32,7 +33,7 @@ final class SidebarRoot extends Component
         $this->sidebar = $sidebar;
         $this->name = $name;
         $this->navigation = $navigation;
-        $this->home = data_get($navigation, 'home', []);
+        $this->home = Arr::get($navigation, 'home', []);
         $this->sidebarOpen = $sidebarOpen ?? $this->resolveSidebarOpen();
     }
 

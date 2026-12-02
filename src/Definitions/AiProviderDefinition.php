@@ -6,6 +6,7 @@ namespace Narsil\Base\Definitions;
 
 #region USE
 
+use Illuminate\Support\Str;
 use Narsil\Base\Enums\ModelHookEventEnum;
 use Narsil\Base\Enums\ModelOperationEnum;
 use Narsil\Base\Http\Data\ModelHookContext;
@@ -70,7 +71,7 @@ final class AiProviderDefinition extends AbstractModelDefinition
                     {
                         $key = $context->attributes[AiProvider::API_KEY] ?? null;
 
-                        if (!is_string($key) || trim($key) === '')
+                        if (!is_string($key) || Str::trim($key) === '')
                         {
                             unset($context->attributes[AiProvider::API_KEY]);
                         }

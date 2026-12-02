@@ -6,6 +6,7 @@ namespace Narsil\Base\Implementations;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Narsil\Base\Contracts\Menu as Contract;
 use Narsil\Base\Support\MenuItem;
 
@@ -81,7 +82,7 @@ abstract class Menu implements Contract
      */
     public function remove(string $id): self
     {
-        $this->menuItems = array_values(array_filter($this->menuItems, function (MenuItem $menuItem) use ($id)
+        $this->menuItems = array_values(Arr::where($this->menuItems, function (MenuItem $menuItem) use ($id)
         {
             return $menuItem->get('id') !== $id;
         }));

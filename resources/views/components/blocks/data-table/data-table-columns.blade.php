@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <x-narsil::ui.popover.popover-root>
 	<x-narsil::blocks.tooltip.tooltip-root
 		:tooltip="trans('narsil::data-table.columns')"
@@ -53,13 +63,13 @@
 									x-sort:item="@js((string) $column['id'])"
 								>
 									<x-narsil::ui.sortable.sortable-handle
-										aria-label="{{ trans('narsil::ui.move') }} '{{ ucfirst($column['header'] ?? $column['id']) }}'"
+										aria-label="{{ trans('narsil::ui.move') }} '{{ Str::ucfirst($column['header'] ?? $column['id']) }}'"
 									>
 									</x-narsil::ui.sortable.sortable-handle>
 									<span
 										class="grow truncate"
 									>
-										{{ ucfirst($column['header'] ?? $column['id']) }}
+										{{ Str::ucfirst($column['header'] ?? $column['id']) }}
 									</span>
 									<x-narsil::blocks.switch.switch-root
 										:checked="$visible[$column['id']] ?? ($column['visibility'] ?? true)"

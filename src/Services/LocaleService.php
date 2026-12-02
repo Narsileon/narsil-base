@@ -54,7 +54,7 @@ abstract class LocaleService
                 }
 
                 return new OptionData(
-                    label: ucfirst($label),
+                    label: Str::ucfirst($label),
                     value: $code
                 );
             })
@@ -103,7 +103,7 @@ abstract class LocaleService
                 }
 
                 return new OptionData(
-                    label: ucfirst($label),
+                    label: Str::ucfirst($label),
                     value: $code
                 );
             })

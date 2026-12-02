@@ -224,7 +224,7 @@ final class AssetImageService
         $height = min($originalHeight - $top, max(1, (int) round($crop['height'] * $originalHeight)));
         $image->crop($width, $height, $left, $top);
 
-        $key = hash('sha256', 'v4:' . $extension . ':' . hash('sha256', $contents) . ':' . implode(':', [$left, $top, $width, $height]));
+        $key = hash('sha256', 'v4:' . $extension . ':' . hash('sha256', $contents) . ':' . Arr::join([$left, $top, $width, $height], ':'));
         $widths = Collection::make(Config::array('narsil.images.widths'))
             ->filter(function (mixed $candidate): bool
             {

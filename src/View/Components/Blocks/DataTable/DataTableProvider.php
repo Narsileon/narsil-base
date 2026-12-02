@@ -114,11 +114,13 @@ final class DataTableProvider extends Component
                 return $columnIds->contains($id);
             });
 
+        $unorderedColumns = $columnIds->reject(function (string $id) use ($savedOrder): bool
+        {
+            return $savedOrder->contains($id);
+        });
+
         return $savedOrder
-            ->merge($columnIds->reject(function (string $id) use ($savedOrder): bool
-            {
-                return $savedOrder->contains($id);
-            }))
+            ->merge($unorderedColumns)
             ->values()
             ->all();
     }

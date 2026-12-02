@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
+@php
 	$classes = [
 	    'group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent bg-clip-padding font-medium whitespace-nowrap ring-1 ring-transparent transition-all duration-300 outline-none select-none',
 	    'aria-disabled:pointer-events-none aria-disabled:opacity-50',
@@ -43,7 +53,7 @@
 
 @if ($asChild && $href !== null)
 	<a
-		{{ $buttonAttributes->twMerge(implode(' ', $classes))->merge([
+		{{ $buttonAttributes->twMerge(Arr::join($classes, ' '))->merge([
 		    'data-size' => $size,
 		    'data-slot' => 'button',
 		    'data-variant' => $variant,
@@ -64,7 +74,7 @@
 	</span>
 @else
 	<button
-		{{ $attributes->twMerge(implode(' ', $classes))->merge([
+		{{ $attributes->twMerge(Arr::join($classes, ' '))->merge([
 		    'data-size' => $size,
 		    'data-slot' => 'button',
 		    'data-variant' => $variant,

@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Ui\Form;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -16,7 +17,7 @@ final class FormTabs extends Component
     #region CONSTRUCTOR
 
     /**
-     * @param mixed $formData
+     * @param array<string,mixed> $formData
      * @param mixed $languages
      * @param mixed $sidebar
      * @param mixed $steps
@@ -27,7 +28,7 @@ final class FormTabs extends Component
      * @return void
      */
     public function __construct(
-        mixed $formData = [],
+        array $formData = [],
         mixed $languages = [],
         mixed $steps = [],
         mixed $sidebar = null,
@@ -37,7 +38,7 @@ final class FormTabs extends Component
     ) {
         $this->defaultLanguage = $defaultLanguage;
         $this->formData = $formData;
-        $this->hasBlameData = data_get($formData, 'created_at') || data_get($formData, 'updated_at');
+        $this->hasBlameData = Arr::get($formData, 'created_at') || Arr::get($formData, 'updated_at');
         $this->languages = $languages;
         $this->model = $model;
         $this->options = $options;
@@ -55,9 +56,9 @@ final class FormTabs extends Component
     public readonly mixed $defaultLanguage;
 
     /**
-     * @var mixed
+     * @var array<string,mixed>
      */
-    public readonly mixed $formData;
+    public readonly array $formData;
 
     /**
      * @var boolean
@@ -106,13 +107,13 @@ final class FormTabs extends Component
     #region PRIVATE METHODS
 
     /**
-     * @param mixed $formData
+     * @param array<string,mixed> $formData
      * @param mixed $steps
      * @param mixed $sidebar
      *
      * @return array<int,array<string,mixed>>
      */
-    private function getSteps(mixed $formData, mixed $steps, mixed $sidebar): array
+    private function getSteps(array $formData, mixed $steps, mixed $sidebar): array
     {
         $sourceSteps = [];
 
@@ -133,22 +134,22 @@ final class FormTabs extends Component
 
         foreach ($sourceSteps as $step)
         {
-            $stepId = data_get($step, 'id');
+            $stepId = Arr::get($step, 'id', $step->id ?? null);
             $elements = [];
-            $stepElements = data_get($step, 'elements', []);
+            $stepElements = Arr::get($step, 'elements', $step->elements ?? []);
 
             if (is_iterable($stepElements))
             {
                 foreach ($stepElements as $element)
                 {
-                    $elementId = data_get($element, 'id');
-                    $nestedElements = data_get($element, 'elements');
+                    $elementId = Arr::get($element, 'id', $element->id ?? null);
+                    $nestedElements = Arr::get($element, 'elements', $element->elements ?? null);
 
                     $elements[] = [
                         'element' => $element,
                         'id' => $elementId,
                         'isFieldset' => is_iterable($nestedElements),
-                        'value' => data_get($formData, $elementId),
+                        'value' => Arr::get($formData, $elementId),
                     ];
                 }
             }
@@ -157,7 +158,7 @@ final class FormTabs extends Component
                 'elements' => $elements,
                 'id' => $stepId,
                 'isSidebar' => $stepId === 'sidebar',
-                'label' => data_get($step, 'label', ''),
+                'label' => Arr::get($step, 'label', $step->label ?? ''),
             ];
         }
 

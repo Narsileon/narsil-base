@@ -22,7 +22,17 @@ final class Narsil
     /**
      * @var array<string,string>
      */
+    private array $contentComponents = [];
+
+    /**
+     * @var array<string,string>
+     */
     private array $fieldComponents = [];
+
+    /**
+     * @var array<string,string[]|null>
+     */
+    private array $fieldContexts = [];
 
     /**
      * @var array<string,string>
@@ -33,6 +43,11 @@ final class Narsil
      * @var array<string,string>
      */
     private array $forms = [];
+
+    /**
+     * @var array<string,string>
+     */
+    private array $inputIcons = [];
 
     /**
      * @var array<string,string>
@@ -115,14 +130,43 @@ final class Narsil
     }
 
     /**
-     * @param string $type
-     * @param string $concrete
+     * @param string $handle
+     * @param string $component
      *
      * @return self
      */
-    public function field(string $type, string $concrete): self
+    public function contentComponent(string $handle, string $component): self
+    {
+        $this->contentComponents[$handle] = $component;
+
+        return $this;
+    }
+
+    /**
+     * @return array<string,string>
+     */
+    public function contentComponents(): array
+    {
+        return $this->contentComponents;
+    }
+
+    /**
+     * @param string $type
+     * @param string $concrete
+     * @param string|null $icon
+     * @param string[]|null $contexts
+     *
+     * @return self
+     */
+    public function field(string $type, string $concrete, ?string $icon = null, ?array $contexts = null): self
     {
         $this->fields[$type] = $concrete;
+        $this->fieldContexts[$type] = $contexts;
+
+        if ($icon !== null)
+        {
+            $this->inputIcons[$type] = $icon;
+        }
 
         return $this;
     }
@@ -154,6 +198,28 @@ final class Narsil
     public function fields(): array
     {
         return $this->fields;
+    }
+
+    /**
+     * @param string $context
+     *
+     * @return array<string,string>
+     */
+    public function fieldsFor(string $context): array
+    {
+        $fields = [];
+
+        foreach ($this->fields as $type => $concrete)
+        {
+            $contexts = $this->fieldContexts[$type] ?? null;
+
+            if ($contexts === null || in_array($context, $contexts, true))
+            {
+                $fields[$type] = $concrete;
+            }
+        }
+
+        return $fields;
     }
 
     /**
@@ -196,14 +262,28 @@ final class Narsil
     /**
      * @param string $type
      * @param string $concrete
+     * @param string|null $icon
      *
      * @return self
      */
-    public function input(string $type, string $concrete): self
+    public function input(string $type, string $concrete, ?string $icon = null): self
     {
         $this->inputs[$type] = $concrete;
 
+        if ($icon !== null)
+        {
+            $this->inputIcons[$type] = $icon;
+        }
+
         return $this;
+    }
+
+    /**
+     * @return array<string,string>
+     */
+    public function inputIcons(): array
+    {
+        return $this->inputIcons;
     }
 
     /**

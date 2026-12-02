@@ -84,15 +84,23 @@ final class SidebarSwitcher extends Component
     #region PRIVATE METHODS
 
     /**
-     * @return Collection
+     * @return string
      */
-    private function resolveItems(): Collection
+    private function getCurrentId(): string
     {
-        $currentId = match ($this->name)
+        return match ($this->name)
         {
             'base' => 'home',
             default => $this->name,
         };
+    }
+
+    /**
+     * @return Collection
+     */
+    private function resolveItems(): Collection
+    {
+        $currentId = $this->getCurrentId();
 
         return Collection::make($this->items)
             ->sortBy(function ($item) use ($currentId): int
@@ -107,14 +115,16 @@ final class SidebarSwitcher extends Component
      */
     private function resolveLabel(): string
     {
-        $currentItem = Collection::make($this->items)
-            ->firstWhere('route', request()->route()?->getName());
-        $label = Arr::get($currentItem, 'label', Arr::get($this->items, '0.label', 'Home'));
+        $items = Collection::make($this->items);
 
-        if ($this->name === 'cms')
+        $currentItem = $items->firstWhere('id', $this->getCurrentId());
+
+        if (!$currentItem)
         {
-            $label = 'CMS';
+            $currentItem = $items->firstWhere('route', request()->route()?->getName());
         }
+
+        $label = Arr::get($currentItem, 'label', Arr::get($this->items, '0.label', 'Home'));
 
         if (!is_string($label))
         {

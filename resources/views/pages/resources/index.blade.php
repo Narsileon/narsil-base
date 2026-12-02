@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
 @extends('narsil::layouts.auth')
 
 @php
@@ -22,10 +32,10 @@
 				>
 					{{ $title }}
 				</x-narsil::ui.heading.heading-root>
-				@if (data_get($payload, 'meta.routes.create'))
+				@if (Arr::get($payload, 'meta.routes.create'))
 					<x-narsil::ui.button.button-root
 						:as-child="true"
-						:href="route(data_get($payload, 'meta.routes.create'), data_get($payload, 'meta.routes.parameters', []))"
+						:href="route(Arr::get($payload, 'meta.routes.create'), Arr::get($payload, 'meta.routes.parameters', []))"
 						wire:navigate
 					>
 						<x-narsil::ui.icon.icon-root

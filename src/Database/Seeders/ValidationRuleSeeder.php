@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Narsil\Base\Database\Seeders;
+
+#region USE
+
+use Illuminate\Database\Seeder;
+use Narsil\Base\Enums\RuleEnum;
+use Narsil\Base\Models\ValidationRule;
+
+#endregion
+
+class ValidationRuleSeeder extends Seeder
+{
+    #region PUBLIC METHODS
+
+    /**
+     * @return void
+     */
+    public function run(): void
+    {
+        $this->syncValidationRules();
+    }
+
+    #endregion
+
+    #region PROTECTED METHODS
+
+    /**
+     * @return void
+     */
+    protected function syncValidationRules(): void
+    {
+        foreach (RuleEnum::cases() as $case)
+        {
+            ValidationRule::firstOrCreate([
+                ValidationRule::HANDLE => $case->value,
+            ]);
+        }
+    }
+
+    #endregion
+}

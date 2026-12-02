@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
 <main
 	{{ $attributes->twMerge('h-full min-h-0 overflow-hidden') }}
 >
@@ -58,7 +68,7 @@
 							</x-narsil::ui.form.form-save>
 							@if ($hasModel)
 								<x-narsil::blocks.form-menu
-									:id="data_get($formData, 'id')"
+									:id="Arr::get($formData, 'id')"
 									:routes="$form->routes ?? []"
 								/>
 							@endif
@@ -102,7 +112,7 @@
 		</x-narsil::ui.form.form-root>
 		<x-narsil::blocks.form-menu
 			:actions-only="true"
-			:id="data_get($formData, 'id')"
+			:id="Arr::get($formData, 'id')"
 			:routes="$form->routes ?? []"
 		/>
 	</x-narsil::ui.form.form-provider>

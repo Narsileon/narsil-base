@@ -1,5 +1,12 @@
 @php
+
+	#region USE
+
 	use Illuminate\Support\Js;
+	use Illuminate\Support\Str;
+
+	#endregion
+
 @endphp
 
 <div
@@ -78,12 +85,12 @@
 									:id="$id . '-' . $loop->index"
 									:name="$name . '[]'"
 									:value="$option['value']"
-									aria-label="{{ strip_tags($option['label']) }}"
+									aria-label="{{ Str::of($option['label'])->stripTags()->toString() }}"
 									x-effect="checked = values.includes({{ Js::from((string) $option['value']) }})"
 									x-on:click="checked = !checked; toggleValue({{ Js::from((string) $option['value']) }})"
 								/>
 								<span>
-									{{ strip_tags($option['label']) }}
+									{{ Str::of($option['label'])->stripTags()->toString() }}
 								</span>
 							</div>
 						</x-narsil::ui.table.table-cell>

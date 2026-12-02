@@ -136,7 +136,9 @@ trait AuditLoggable
     {
         $oldValues = [];
 
-        $keys = array_keys($newValues);
+        $keys = collect($newValues)
+            ->keys()
+            ->all();
 
         foreach ($keys as $key)
         {

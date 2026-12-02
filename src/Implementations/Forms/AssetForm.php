@@ -8,6 +8,7 @@ namespace Narsil\Base\Implementations\Forms;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Narsil\Base\Contracts\Forms\AssetForm as Contract;
 use Narsil\Base\Enums\FileMimeEnum;
@@ -75,7 +76,7 @@ class AssetForm extends Form implements Contract
                         )
                             ->set(FileInputData::IMAGE_EDITOR, true)
                             ->set(FileInputData::PREVIEW_URL, $this->getPreviewUrl())
-                            ->set(FileInputData::FILE_NAME, basename($this->model?->{Asset::PATH} ?? '')),
+                            ->set(FileInputData::FILE_NAME, File::File::basename($this->model?->{Asset::PATH} ?? '')),
                     ),
                     new FieldData(
                         id: Asset::ALT,

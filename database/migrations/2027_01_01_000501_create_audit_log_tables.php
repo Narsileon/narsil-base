@@ -69,10 +69,11 @@ return new class() extends Migration
             $blueprint
                 ->timestamps();
 
-            $blueprint->index([
-                AuditLog::MODEL_ID,
-                AuditLog::MODEL_TYPE,
-            ]);
+            $blueprint
+                ->index([
+                    AuditLog::MODEL_ID,
+                    AuditLog::MODEL_TYPE,
+                ]);
         });
     }
 

@@ -128,9 +128,9 @@ trait HasTranslations
     {
         $attributes = parent::toArray();
 
-        $translatables = array_filter($this->translatable, function ($key) use ($attributes)
+        $translatables = Arr::where($this->translatable, function ($key) use ($attributes)
         {
-            return array_key_exists($key, $attributes);
+            return Arr::exists($attributes, $key);
         });
 
         foreach ($translatables as $translatable)
@@ -205,7 +205,7 @@ trait HasTranslations
             return;
         }
 
-        if (is_array($value) && (!array_is_list($value) || count($value) === 0))
+        if (is_array($value) && (!Arr::isList($value) || count($value) === 0))
         {
             $this->setTranslations($key, $value);
 
@@ -213,7 +213,6 @@ trait HasTranslations
         }
 
         $this->setTranslation($key, App::getLocale(), $value);
-
     }
 
     #endregion
@@ -288,7 +287,11 @@ trait HasTranslations
      */
     final protected function getTranslatedLocales(string $key): array
     {
-        return array_keys($this->getTranslations($key));
+        $translations = $this->getTranslations($key);
+
+        return collect($translations)
+            ->keys()
+            ->all();
     }
 
     /**

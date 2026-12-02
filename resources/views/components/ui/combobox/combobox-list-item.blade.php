@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <button
 	{{ $attributes->twMerge(
 	        'relative flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md py-1 pr-8 pl-1.5 text-left  outline-none hover:bg-accent hover:text-accent-foreground',
@@ -6,7 +16,7 @@
 	        'role' => 'option',
 	        'type' => 'button',
 	    ]) }}
-	title="{{ strip_tags($label) }}"
+	title="{{ Str::of($label)->stripTags()->toString() }}"
 	x-bind:aria-selected="selected(@js($value))"
 	x-on:click="select(@js($value))"
 	x-show="filtered().some(option => String(option.value) === @js((string) $value))"

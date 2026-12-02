@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
+@php
 	$classes = [
 	    'group/item flex w-full flex-wrap items-center rounded-lg border  ring-1 ring-transparent transition-all duration-300 outline-none focus-visible:border-primary focus-visible:ring-primary [a]:transition-colors [a]:hover:bg-muted',
 	];
@@ -17,7 +27,7 @@
 @endphp
 
 <div
-	{{ $attributes->twMerge(implode(' ', $classes))->merge([
+	{{ $attributes->twMerge(Arr::join($classes, ' '))->merge([
 	    'data-size' => $size,
 	    'data-slot' => 'item-root',
 	    'data-variant' => $variant,

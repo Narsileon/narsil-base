@@ -9,6 +9,18 @@ use Narsil\Base\Enums\ModelEventEnum;
 #endregion
 
 return [
+    'error' => [
+        ModelEventEnum::CREATED->value => 'Das :model konnte nicht erstellt werden.',
+        ModelEventEnum::CREATED_MANY->value => 'Die :table konnten nicht erstellt werden.',
+        ModelEventEnum::DELETED->value => 'Das :model konnte nicht gelöscht werden.',
+        ModelEventEnum::DELETED_MANY->value => 'Die :table konnten nicht gelöscht werden.',
+        ModelEventEnum::REPLICATED->value => 'Das :model konnte nicht dupliziert werden.',
+        ModelEventEnum::REPLICATED_MANY->value => 'Die :table konnten nicht dupliziert werden.',
+        ModelEventEnum::RESTORED->value => 'Das :model konnte nicht wiederhergestellt werden.',
+        ModelEventEnum::RESTORED_MANY->value => 'Die :table konnten nicht wiederhergestellt werden.',
+        ModelEventEnum::UPDATED->value => 'Das :model konnte nicht aktualisiert werden.',
+        ModelEventEnum::UPDATED_MANY->value => 'Die :table konnten nicht aktualisiert werden.',
+    ],
     'success' => [
         ModelEventEnum::CREATED->value => 'Das :model wurde erfolgreich erstellt.',
         ModelEventEnum::DELETED_MANY->value => 'Die :table wurden erfolgreich gelöscht.',

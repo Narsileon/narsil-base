@@ -57,7 +57,8 @@ final class DataTablePageSize extends Component
      */
     public function options(): array
     {
-        return array_map(
+        return Arr::map(
+            [10, 25, 50, 100],
             static function (int $size): array
             {
                 return [
@@ -65,7 +66,6 @@ final class DataTablePageSize extends Component
                     'value' => (string) $size,
                 ];
             },
-            [10, 25, 50, 100],
         );
     }
 

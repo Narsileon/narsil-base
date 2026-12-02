@@ -56,7 +56,7 @@ final class SelectRoot extends Component
         $this->displayValue = $displayValue;
         $dropdownId = (string) Str::uuid();
 
-        if (str_contains((string) $id, '__ARRAY_INDEX__') || str_contains((string) $id, '__ROW__'))
+        if (Str::contains((string) $id, '__ARRAY_INDEX__') || Str::contains((string) $id, '__ROW__'))
         {
             $dropdownId = 'dropdown-' . $id;
         }

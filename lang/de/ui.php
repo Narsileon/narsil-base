@@ -25,6 +25,7 @@ return [
     'continue' => 'Weiter',
     'create' => 'Erstellen',
     'create_another' => 'Neu erstellen',
+    'dashboard' => 'Dashboard',
     'default' => 'Standard',
     'default_color' => 'Standardfarbe',
     'default_language' => 'Standardsprache',
@@ -79,6 +80,7 @@ return [
     'sort_ascending' => 'Aufsteigend sortieren',
     'sort_descending' => 'Absteigend sortieren',
     'status' => 'Status',
+    'structures' => 'Strukturen',
     'theme' => 'Design',
     'toggle_sidebar' => 'Seitenleiste ein-/ausblenden',
     'tool' => 'Werkzeug',
@@ -90,6 +92,7 @@ return [
     'unsort' => 'Sortierung aufheben',
     'update' => 'Aktualisieren',
     'user_menu' => 'Benutzermenü',
+    'validation' => 'Validierung',
     'zoom_in' => 'Vergrößern',
     'zoom_out' => 'Verkleinern',
 ];

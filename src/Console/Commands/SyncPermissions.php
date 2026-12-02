@@ -40,10 +40,16 @@ class SyncPermissions extends Command
     public function handle(): void
     {
         $narsil = app(Narsil::class);
-        $models = array_unique(array_merge(
-            array_keys($narsil->morphs()),
-            array_keys($narsil->modelDefinitions()),
-        ));
+
+        $morphModels = collect($narsil->morphs())
+            ->keys();
+
+        $definedModels = collect($narsil->modelDefinitions())
+            ->keys();
+
+        $models = $morphModels
+            ->merge($definedModels)
+            ->uniqueStrict();
 
         foreach ($models as $model)
         {

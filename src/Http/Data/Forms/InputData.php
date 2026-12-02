@@ -59,5 +59,23 @@ abstract class InputData extends Fluent
         return [];
     }
 
+    /**
+     * @return array
+     */
+    public static function settingsRules(): array
+    {
+        return [];
+    }
+
+    /**
+     * @param array $settings
+     *
+     * @return array
+     */
+    public static function validationRules(array $settings = []): array
+    {
+        return [];
+    }
+
     #endregion
 }

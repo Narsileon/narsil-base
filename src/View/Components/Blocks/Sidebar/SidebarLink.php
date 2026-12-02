@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Sidebar;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 #endregion
@@ -82,7 +83,7 @@ final class SidebarLink extends Component
      */
     private function isActive(string $url): bool
     {
-        return str_ends_with($url, request()->getPathInfo());
+        return Str::endsWith($url, request()->getPathInfo());
     }
 
     #endregion

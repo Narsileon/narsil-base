@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Blocks\Input;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -130,12 +131,12 @@ final class InputArray extends Component
 
         foreach ($items as $index => $item)
         {
-            $itemUuids[$index] = data_get($item, 'uuid', 'item-' . $index);
+            $itemUuids[$index] = Arr::get($item, 'uuid', $item->uuid ?? 'item-' . $index);
 
             foreach ($input->elements ?? [] as $childElement)
             {
-                $childElementId = data_get($childElement, 'id');
-                $itemValues[$index][$childElementId] = data_get($item, $childElementId);
+                $childElementId = Arr::get($childElement, 'id', $childElement->id ?? null);
+                $itemValues[$index][$childElementId] = Arr::get(Arr::accessible($item) ? $item : (array) $item, $childElementId);
             }
         }
 
@@ -158,12 +159,12 @@ final class InputArray extends Component
 
         foreach ($items as $index => $item)
         {
-            $label = data_get($item, $labelPath);
+            $label = Arr::pluck([$item], $labelPath)[0];
 
             if (is_array($label) || is_object($label))
             {
                 $translations = (array) $label;
-                $label = $translations[app()->getLocale()] ?? reset($translations);
+                $label = $translations[app()->getLocale()] ?? Arr::first($translations, default: false);
             }
 
             if ($label instanceof \Stringable)
@@ -219,7 +220,16 @@ final class InputArray extends Component
      */
     private function normalizeItems(mixed $value): array
     {
-        return is_array($value) ? array_values($value) : [];
+        $items = [];
+
+        if (is_array($value))
+        {
+            $items = collect($value)
+                ->values()
+                ->all();
+        }
+
+        return $items;
     }
 
     #endregion

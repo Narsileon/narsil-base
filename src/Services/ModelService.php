@@ -30,6 +30,20 @@ abstract class ModelService
 
     /**
      * @param string $table
+     * @param ModelEventEnum $event
+     *
+     * @return string
+     */
+    public static function getErrorMessage(string $table, ModelEventEnum $event): string
+    {
+        return Translator::trans("toasts.error.$event->value", [
+            'model' => static::getModelLabel($table, false),
+            'table' => static::getTableLabel($table, false),
+        ]);
+    }
+
+    /**
+     * @param string $table
      * @param boolean $ucFirst
      * @param string|null $locale
      *

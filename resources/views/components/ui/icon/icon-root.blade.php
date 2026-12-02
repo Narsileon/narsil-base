@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
+@php
 	$attributes = $attributes
 	    ->except('fill')
 	    ->twMerge('size-5 shrink-0 text-primary')
@@ -7,10 +17,10 @@
 	        'data-slot' => 'icon-root',
 	        'role' => $title ? 'img' : 'presentation',
 	    ]);
-	$svg = preg_replace_callback(
+	$svg = Str::replaceMatches(
 	    '/<svg\b([^>]*)>/i',
 	    static fn(array $matches): string => '<svg ' .
-	        trim($matches[1]) .
+	        Str::trim($matches[1]) .
 	        ' ' .
 	        $attributes->toHtml() .
 	        ' fill="' .

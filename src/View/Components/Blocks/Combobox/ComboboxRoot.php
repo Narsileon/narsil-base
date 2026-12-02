@@ -6,6 +6,7 @@ namespace Narsil\Base\View\Components\Blocks\Combobox;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
@@ -202,12 +203,12 @@ final class ComboboxRoot extends Component
     {
         if (preg_match_all('/__BUILDER_INDEX_(\d+)__/', (string) $id, $matches))
         {
-            $depth = end($matches[1]);
+            $depth = Arr::last($matches[1]);
 
             return "dropdown-__BUILDER_UUID_{$depth}__-" . $id;
         }
 
-        if (str_contains((string) $id, '__ARRAY_INDEX__') || str_contains((string) $id, '__ROW__'))
+        if (Str::contains((string) $id, '__ARRAY_INDEX__') || Str::contains((string) $id, '__ROW__'))
         {
             return 'dropdown-' . $id;
         }
@@ -254,7 +255,7 @@ final class ComboboxRoot extends Component
         if (is_array($label) || is_object($label))
         {
             $translations = (array) $label;
-            $label = $translations[app()->getLocale()] ?? reset($translations);
+            $label = $translations[app()->getLocale()] ?? Arr::first($translations, default: false);
         }
 
         if ($label === null || $label === '')
@@ -276,17 +277,17 @@ final class ComboboxRoot extends Component
 
         foreach ($options as $option)
         {
-            $value = data_get($option, $this->valuePath, '');
+            $value = Arr::pluck([$option], $this->valuePath)[0] ?? '';
             $label = is_array($option) ? ($option['label'] ?? $value) : ($option->label ?? $value);
             $searchLabel = is_array($option) ? ($option['searchLabel'] ?? $label) : ($option->searchLabel ?? $label);
             $normalizedLabel = $this->normalizeOptionLabel($label, $value);
             $normalizedSearchLabel = $this->normalizeOptionLabel($searchLabel, $value);
 
             $normalizedOptions[] = [
-                'imageUrl' => data_get($option, 'imageUrl'),
+                'imageUrl' => Arr::get($option, 'imageUrl', $option->imageUrl ?? null),
                 'label' => $normalizedLabel,
-                'preview' => data_get($option, 'preview'),
-                'searchLabel' => strip_tags($normalizedSearchLabel),
+                'preview' => Arr::get($option, 'preview', $option->preview ?? null),
+                'searchLabel' => Str::of($normalizedSearchLabel)->stripTags()->toString(),
                 'value' => (string) $value,
             ];
         }
@@ -319,7 +320,10 @@ final class ComboboxRoot extends Component
 
         if (is_array($value))
         {
-            return array_map('strval', $value);
+            return Arr::map($value, static function (mixed $item): string
+            {
+                return (string) $item;
+            });
         }
 
         if ($value)

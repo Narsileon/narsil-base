@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <nav
 	{{ $attributes->twMerge('flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto p-2')->merge([
 	    'data-slot' => 'sidebar-content',
@@ -6,7 +16,7 @@
 >
 	<x-narsil::blocks.sidebar.sidebar-menu>
 		@foreach (collect($sidebar)->groupBy(fn($item) => $item['group'] ?? '_' . $item['label']) as $group => $items)
-			@if (str_starts_with($group, '_'))
+			@if (Str::startsWith($group, '_'))
 				<x-narsil::blocks.sidebar.sidebar-menu-item>
 					<x-narsil::blocks.sidebar.sidebar-link
 						:item="$items->first()"

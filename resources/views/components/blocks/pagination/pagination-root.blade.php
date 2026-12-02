@@ -28,7 +28,14 @@
 				/>
 			</x-narsil::ui.pagination.pagination-link>
 		</x-narsil::ui.pagination.pagination-item>
-		@foreach (array_slice($metaLinks, 1, -1) as $index => $link)
+
+		@php
+			$pageLinks = collect($metaLinks)
+			    ->slice(1, -1)
+			    ->values();
+		@endphp
+
+		@foreach ($pageLinks as $index => $link)
 			<x-narsil::ui.pagination.pagination-item
 				class="hidden sm:block"
 			>

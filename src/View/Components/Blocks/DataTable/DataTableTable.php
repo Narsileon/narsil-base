@@ -162,16 +162,18 @@ final class DataTableTable extends Component
         );
         $order = Arr::get($state, 'column_order', []);
 
+        $unorderedColumns = $columns->reject(function (array $column) use ($order): bool
+        {
+            return in_array($column['id'], $order, true);
+        });
+
         return collect($order)
             ->map(function ($id) use ($columns)
             {
                 return $columns->firstWhere('id', $id);
             })
             ->filter()
-            ->merge($columns->reject(function (array $column) use ($order): bool
-            {
-                return in_array($column['id'], $order, true);
-            }));
+            ->merge($unorderedColumns);
     }
 
     /**

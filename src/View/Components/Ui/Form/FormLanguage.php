@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Ui\Form;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 
 #endregion
@@ -81,7 +82,7 @@ final class FormLanguage extends Component
 
         foreach ($languages as $language)
         {
-            $value = (string) data_get($language, 'value', '');
+            $value = (string) Arr::get($language, 'value', $language->value ?? '');
 
             if ($value === '')
             {
@@ -89,7 +90,7 @@ final class FormLanguage extends Component
             }
 
             $options[] = [
-                'label' => (string) data_get($language, 'label', $value),
+                'label' => (string) Arr::get($language, 'label', $language->label ?? $value),
                 'value' => $value,
             ];
         }

@@ -6,6 +6,7 @@ namespace Narsil\Base\Implementations\Menus;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Narsil\Base\Contracts\Menus\Home as Contract;
 use Narsil\Base\Implementations\Menu;
 use Narsil\Base\Support\MenuItem;
@@ -21,12 +22,12 @@ class Home extends Menu implements Contract
      */
     protected function addHomeItem(): void
     {
-        $ids = array_map(
+        $ids = Arr::map(
+            $this->menuItems,
             static function (MenuItem $menuItem): string
             {
                 return $menuItem->id;
             },
-            $this->menuItems
         );
 
         if (!in_array('home', $ids, true))

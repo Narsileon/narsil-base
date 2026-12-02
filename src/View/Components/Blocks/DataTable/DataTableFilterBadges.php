@@ -8,6 +8,7 @@ namespace Narsil\Base\View\Components\Blocks\DataTable;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 #endregion
@@ -112,7 +113,7 @@ final class DataTableFilterBadges extends Component
                 }
 
                 return [
-                    'column' => ucfirst((string) Arr::get($column, 'header', $columnId)),
+                    'column' => Str::ucfirst((string) Arr::get($column, 'header', $columnId)),
                     'column_id' => $columnId,
                     'index' => (int) $index,
                     'operator' => trans('narsil::operators.' . $operator),

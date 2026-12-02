@@ -7,6 +7,8 @@ namespace Narsil\Base\View\Components\Ui\Icon;
 #region USE
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 use InvalidArgumentException;
@@ -75,7 +77,7 @@ final class IconRoot extends Component
 
         foreach (['brands', 'regular', 'solid'] as $style)
         {
-            foreach (glob("{$directory}/{$style}/*.svg") ?: [] as $path)
+            foreach (File::glob("{$directory}/{$style}/*.svg") ?: [] as $path)
             {
                 $icon = pathinfo($path, PATHINFO_FILENAME);
                 $name = "fa-{$style}-{$icon}";
@@ -84,7 +86,7 @@ final class IconRoot extends Component
                     'label' => Blade::render('<x-narsil::icon-label :icon="$icon" />', [
                         'icon' => $name,
                     ]),
-                    'searchLabel' => ucwords(str_replace('-', ' ', $icon)),
+                    'searchLabel' => ucwords(Str::replace('-', ' ', $icon)),
                     'value' => $name,
                 ];
             }
@@ -143,7 +145,7 @@ final class IconRoot extends Component
         $directory = dirname(__DIR__, 5) . '/resources/icons/fontawesome';
         $path = "{$directory}/{$matches[1]}/{$matches[2]}.svg";
 
-        if (!is_file($path) && $matches[1] === 'regular')
+        if (!File::isFile($path) && $matches[1] === 'regular')
         {
             $path = "{$directory}/solid/{$matches[2]}.svg";
         }

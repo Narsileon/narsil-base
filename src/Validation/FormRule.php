@@ -6,6 +6,7 @@ namespace Narsil\Base\Validation;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 use Narsil\Base\Enums\RuleEnum;
 
@@ -248,7 +249,7 @@ abstract class FormRule extends Rule
      */
     final public static function mimetypes(array $types): string
     {
-        return 'mimetypes:' . implode(',', $types);
+        return 'mimetypes:' . Arr::join($types, ',');
     }
 
     /**

@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <form
 	{{ $attributes->twMerge('grid')->merge([
 	    'action' => $action,
@@ -13,7 +23,7 @@
 	x-on:input="formDirty = true"
 >
 	@csrf
-	@if (strtoupper($method) !== 'POST')
+	@if (Str::upper($method) !== 'POST')
 		@method($method)
 	@endif
 	<input

@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <label
 	{{ $attributes->twMerge('flex items-center gap-2 px-2 py-1') }}
 >
@@ -6,5 +16,5 @@
 		type="checkbox"
 		x-on:change="toggleColumn('{{ $column['id'] }}', $event.target.checked)"
 	>
-	{{ ucfirst($column['header'] ?? $column['id']) }}
+	{{ Str::ucfirst($column['header'] ?? $column['id']) }}
 </label>

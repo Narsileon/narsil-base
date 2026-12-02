@@ -1,5 +1,13 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
 	use Illuminate\Support\Js;
+	use Illuminate\Support\Str;
+
+	#endregion
+
 @endphp
 
 <x-narsil::ui.table.table-wrapper
@@ -26,12 +34,12 @@
 				@foreach ($columns as $column)
 					@if ($visible[$column['id']] ?? ($column['visibility'] ?? true))
 						<x-narsil::ui.table.table-head
-							:class="data_get($column, 'meta.className', '')"
+							:class="Arr::get($column, 'meta.className', '')"
 						>
 							<div
 								class="flex items-center justify-start gap-1"
 							>
-								{{ ucfirst($column['header'] ?? $column['id']) }}
+								{{ Str::ucfirst($column['header'] ?? $column['id']) }}
 								@if (($column['enableSorting'] ?? true) !== false)
 									<x-narsil::blocks.data-table.data-table-head-sort
 										:column="$column"
@@ -94,9 +102,9 @@
 					@foreach ($columns as $column)
 						@if ($visible[$column['id']] ?? ($column['visibility'] ?? true))
 							<x-narsil::ui.table.table-cell
-								:class="data_get($column, 'meta.className', '')"
+								:class="Arr::get($column, 'meta.className', '')"
 							>
-								@if ($component = data_get($column, 'component'))
+								@if ($component = Arr::get($column, 'component'))
 									<x-dynamic-component
 										:component="$component"
 										:value="$values[$index][$column['id']] ?? []"

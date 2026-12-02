@@ -7,6 +7,7 @@ namespace Narsil\Base\View\Components\Ui\Form;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 use Narsil\Base\Narsil;
 
@@ -40,7 +41,7 @@ final class FormElement extends Component
         $resolvedId = $id ?? $this->getId($element);
         $resolvedElement = $this->withId($element, $resolvedId);
         $type = $this->getType($input);
-        $translatable = (bool) data_get($element, 'translatable', false);
+        $translatable = (bool) Arr::get($element, 'translatable', $element->translatable ?? false);
         $rawValue = $this->getRawValue($resolvedId, $input, $value);
 
         $this->element = $resolvedElement;
@@ -162,7 +163,7 @@ final class FormElement extends Component
      */
     private function getId(mixed $element): mixed
     {
-        return data_get($element, 'id');
+        return Arr::get($element, 'id', $element->id ?? null);
     }
 
     /**
@@ -172,7 +173,7 @@ final class FormElement extends Component
      */
     private function getInput(mixed $element): mixed
     {
-        return data_get($element, 'input');
+        return Arr::get($element, 'input', $element->input ?? null);
     }
 
     /**
@@ -219,12 +220,12 @@ final class FormElement extends Component
      */
     private function getOptions(mixed $options, mixed $id): mixed
     {
-        if (is_array($options) && array_key_exists((string) $id, $options))
+        if (is_array($options) && Arr::exists($options, (string) $id))
         {
             return $options[(string) $id];
         }
 
-        return data_get($options, (string) $id, []);
+        return Arr::get(Arr::accessible($options) ? $options : (array) $options, (string) $id, []);
     }
 
     /**
@@ -239,7 +240,7 @@ final class FormElement extends Component
 
         if (
             $type === 'switch' ||
-            ($type === 'checkbox' && empty(data_get($input, 'options')))
+            ($type === 'checkbox' && empty(Arr::get($input, 'options', $input->options ?? null)))
         ) {
             $orientation = 'horizontal';
         }
@@ -257,7 +258,7 @@ final class FormElement extends Component
      */
     private function getRawValue(mixed $id, mixed $input, mixed $value): mixed
     {
-        $defaultValue = $value ?? data_get($input, 'defaultValue', '');
+        $defaultValue = $value ?? Arr::get($input, 'defaultValue', $input->defaultValue ?? '');
 
         if (request()->header('X-Narsil-Form-Reload') === 'true' && request()->query->has($id))
         {
@@ -285,7 +286,7 @@ final class FormElement extends Component
 
         foreach ($languages as $language)
         {
-            $languageValue = (string) data_get($language, 'value', '');
+            $languageValue = (string) Arr::get($language, 'value', $language->value ?? '');
 
             if ($languageValue === '')
             {
@@ -332,7 +333,7 @@ final class FormElement extends Component
      */
     private function getType(mixed $input): string
     {
-        return (string) data_get($input, 'type', 'text');
+        return (string) Arr::get($input, 'type', $input->type ?? 'text');
     }
 
     /**
@@ -343,7 +344,7 @@ final class FormElement extends Component
      */
     private function getValue(mixed $element, mixed $value): mixed
     {
-        if (data_get($element, 'translatable', false) && (is_array($value) || is_object($value)))
+        if (Arr::get($element, 'translatable', $element->translatable ?? false) && (is_array($value) || is_object($value)))
         {
             $translations = (array) $value;
 
@@ -361,7 +362,7 @@ final class FormElement extends Component
      */
     private function withId(mixed $element, mixed $id): mixed
     {
-        if (data_get($element, 'id') === $id)
+        if (Arr::get($element, 'id', $element->id ?? null) === $id)
         {
             return $element;
         }

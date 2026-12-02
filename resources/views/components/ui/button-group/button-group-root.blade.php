@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
+@php
 	$classes = [
 	    'flex w-fit items-stretch [&>[data-slot=select-trigger]:not([class*=\'w-\'])]:w-fit [&>input]:flex-1 *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2',
 	    '[&>[data-slot=dropdown-menu-root]>[data-slot=dropdown-menu-trigger]]:rounded-r-none',
@@ -16,7 +26,7 @@
 @endphp
 
 <div
-	{{ $attributes->twMerge(implode(' ', $classes))->merge([
+	{{ $attributes->twMerge(Arr::join($classes, ' '))->merge([
 	    'data-orientation' => $orientation,
 	    'data-slot' => 'button-group',
 	    'role' => 'group',

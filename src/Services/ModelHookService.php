@@ -59,7 +59,12 @@ final class ModelHookService
                 continue;
             }
 
-            $hooks = array_merge($hooks, app($definitionClass)->hooks()[$event->value] ?? []);
+            $registeredHooks = app($definitionClass)->hooks();
+            $eventHooks = $registeredHooks[$event->value] ?? [];
+
+            $hooks = collect($hooks)
+                ->merge($eventHooks)
+                ->all();
         }
 
         usort($hooks, function (array $first, array $second): int

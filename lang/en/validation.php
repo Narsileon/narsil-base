@@ -3,18 +3,6 @@
 declare(strict_types=1);
 
 return [
-
-    /*
-    |--------------------------------------------------------------------------
-    | Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines contain the default error messages used by
-    | the validator class. Some of these rules have multiple versions such
-    | as the size rules. Feel free to tweak each of these messages here.
-    |
-    */
-
     'accepted' => 'The :attribute field must be accepted.',
     'accepted_if' => 'The :attribute field must be accepted when :other is :value.',
     'active_url' => 'The :attribute field must be a valid URL.',
@@ -166,46 +154,25 @@ return [
     'url' => 'The :attribute field must be a valid URL.',
     'ulid' => 'The :attribute field must be a valid ULID.',
     'uuid' => 'The :attribute field must be a valid UUID.',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | Here you may specify custom validation messages for attributes using the
-    | convention "attribute.rule" to name the lines. This makes it quick to
-    | specify a specific custom language line for a given attribute rule.
-    |
-    */
-
     'custom' => [
         'code' => [
             'invalid' => 'The code is invalid.',
         ],
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Attributes
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used to swap our attribute placeholder
-    | with something more reader friendly such as "E-Mail Address" instead
-    | of "email". This simply helps us make our message more expressive.
-    |
-    */
-
     'attributes' => [
         'accept' => 'accept',
         'address' => 'address',
         'alt' => 'alt',
         'aspect_ratio' => 'aspect ratio',
-        'caption' => 'caption',
         'autoComplete' => 'auto complete',
         'avatar' => 'avatar',
+        'caption' => 'caption',
         'city' => 'city',
         'code' => 'code',
+        'collapsible' => 'collapsible',
         'color' => 'color',
+        'conditions' => 'conditions',
+        'content' => 'content',
         'country' => 'country',
         'created_at' => 'created at',
         'created_by' => 'created by',
@@ -214,13 +181,15 @@ return [
         'deleted_at' => 'deleted at',
         'deleted_by' => 'deleted by',
         'description' => 'description',
-        'email_verified_at' => 'email verified at',
+        'elements' => 'elements',
         'email' => 'email',
+        'email_verified_at' => 'email verified at',
         'file' => 'file',
         'first_name' => 'first name',
+        'handle' => 'handle',
+        'icon' => 'icon',
         'id' => 'ID',
         'identifier' => 'identifier',
-        'icon' => 'icon',
         'label' => 'label',
         'labelPath' => 'label path',
         'language' => 'language',
@@ -233,23 +202,31 @@ return [
         'multiple' => 'multiple',
         'name' => 'name',
         'operator' => 'operator',
-        'password_confirmation' => 'password confirmation',
+        'options' => 'options',
         'password' => 'password',
+        'password_confirmation' => 'password confirmation',
+        'pattern' => 'pattern',
         'permissions' => 'permissions',
         'phone' => 'phone',
         'placeholder' => 'placeholder',
+        'plural' => 'plural',
         'postal_code' => 'postal code',
+        'published' => 'published',
         'published_from' => 'published from',
         'published_to' => 'published to',
-        'published' => 'published',
         'radius' => 'radius',
         'recovery_code' => 'recovery code',
         'remember' => 'remember me',
         'required' => 'required',
+        'revision' => 'revision',
+        'revisions' => 'revisions',
         'roles' => 'roles',
+        'singular' => 'singular',
         'slug' => 'slug',
         'step' => 'step',
         'street' => 'street',
+        'tab' => 'tab',
+        'tabs' => 'tabs',
         'theme' => 'theme',
         'title' => 'title',
         'translatable' => 'translatable',
@@ -260,5 +237,6 @@ return [
         'uuid' => 'UUID',
         'value' => 'value',
         'valuePath' => 'value path',
+        'virtual' => 'virtual',
     ],
 ];

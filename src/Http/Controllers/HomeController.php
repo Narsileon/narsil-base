@@ -6,6 +6,7 @@ namespace Narsil\Base\Http\Controllers;
 
 #region USE
 
+use Illuminate\Support\Arr;
 use Illuminate\View\View;
 use Narsil\Base\Contracts\Menus\Home;
 use Narsil\Base\Contracts\Requests\HomeRequest;
@@ -57,11 +58,11 @@ final class HomeController extends RenderController
      */
     private function getItems(): array
     {
-        return array_values(array_filter(
+        return array_values(Arr::where(
             app(Home::class)->jsonSerialize(),
             static function (mixed $item): bool
             {
-                return data_get($item, 'route') !== 'narsil.home';
+                return Arr::get($item, 'route', $item->route ?? null) !== 'narsil.home';
             },
         ));
     }

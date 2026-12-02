@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 #endregion
 
@@ -25,7 +26,7 @@ class ImageCast implements CastsAttributes
      */
     public function __construct(string $directory = '')
     {
-        $this->directory = trim($directory, '/');
+        $this->directory = Str::trim($directory, '/');
     }
 
     #endregion

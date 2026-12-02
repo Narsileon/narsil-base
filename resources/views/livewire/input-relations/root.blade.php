@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
 <div
 	class="min-w-0"
 	data-slot="input-relations"
@@ -25,7 +35,7 @@
 						class="shrink-0 border-b"
 					>
 						<x-narsil::ui.dialog.dialog-title>
-							{{ data_get($editor, 'item.handle', trans('narsil::ui.add')) }}
+							{{ Arr::get($editor, 'item.handle', trans('narsil::ui.add')) }}
 						</x-narsil::ui.dialog.dialog-title>
 					</x-narsil::ui.dialog.dialog-header>
 					<form
