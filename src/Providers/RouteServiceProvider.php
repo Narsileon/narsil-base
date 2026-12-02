@@ -21,6 +21,8 @@ final class RouteServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->loadRoutesFrom(__DIR__ . '/../../routes/mcp.php');
+
         $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
 
         Route::middleware(['web', 'narsil'])

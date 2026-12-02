@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use Narsil\Base\Casts\ImageCast;
 use Narsil\Base\Models\Policies\Permission;
 use Narsil\Base\Models\Policies\Role;
@@ -37,6 +38,7 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use AuditLoggable;
     use Blameable;
+    use HasApiTokens;
     use HasDatetimes;
     use HasPermissions;
     use HasRoles;
