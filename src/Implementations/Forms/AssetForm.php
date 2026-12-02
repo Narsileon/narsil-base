@@ -76,7 +76,7 @@ class AssetForm extends Form implements Contract
                         )
                             ->set(FileInputData::IMAGE_EDITOR, true)
                             ->set(FileInputData::PREVIEW_URL, $this->getPreviewUrl())
-                            ->set(FileInputData::FILE_NAME, File::File::basename($this->model?->{Asset::PATH} ?? '')),
+                            ->set(FileInputData::FILE_NAME, File::basename($this->model?->{Asset::PATH} ?? '')),
                     ),
                     new FieldData(
                         id: Asset::ALT,
