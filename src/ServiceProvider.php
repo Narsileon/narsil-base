@@ -9,10 +9,12 @@ namespace Narsil\Base;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
+use Narsil\Base\Contracts\Actions\Mcp\GenerateImageMetadata;
 use Narsil\Base\Contracts\Actions\Roles\ReplicateRole;
 use Narsil\Base\Contracts\Actions\Roles\SyncRolePermissions;
 use Narsil\Base\Contracts\Actions\Users\SyncUserPermissions;
 use Narsil\Base\Contracts\Actions\Users\SyncUserRoles;
+use Narsil\Base\Contracts\Forms\AiPromptForm;
 use Narsil\Base\Contracts\Forms\AiProviderForm;
 use Narsil\Base\Contracts\Forms\AssetForm;
 use Narsil\Base\Contracts\Forms\Fortify\ConfirmPasswordForm;
@@ -35,6 +37,7 @@ use Narsil\Base\Contracts\Menus\AuthMenu;
 use Narsil\Base\Contracts\Menus\GuestMenu;
 use Narsil\Base\Contracts\Menus\Home;
 use Narsil\Base\Contracts\Menus\HomeSidebar;
+use Narsil\Base\Contracts\Requests\AiPromptFormRequest;
 use Narsil\Base\Contracts\Requests\AiProviderFormRequest;
 use Narsil\Base\Contracts\Requests\AssetFormRequest;
 use Narsil\Base\Contracts\Requests\FetchFormRequest;
@@ -72,6 +75,7 @@ use Narsil\Base\Contracts\Requests\UserConfigurationEditRequest;
 use Narsil\Base\Contracts\Requests\UserConfigurationFormRequest;
 use Narsil\Base\Contracts\Requests\UserFormRequest;
 use Narsil\Base\Contracts\Resources\UserResource;
+use Narsil\Base\Definitions\AiPromptDefinition;
 use Narsil\Base\Definitions\AiProviderDefinition;
 use Narsil\Base\Definitions\AssetDefinition;
 use Narsil\Base\Definitions\PermissionDefinition;
@@ -96,6 +100,7 @@ use Narsil\Base\Http\Data\Forms\Inputs\TableInputData;
 use Narsil\Base\Http\Data\Forms\Inputs\TextareaInputData;
 use Narsil\Base\Http\Data\Forms\Inputs\TextInputData;
 use Narsil\Base\Http\Data\Forms\Inputs\TimeInputData;
+use Narsil\Base\Models\AiPrompt;
 use Narsil\Base\Models\AiProvider;
 use Narsil\Base\Models\Policies\Permission;
 use Narsil\Base\Models\Policies\Role;
@@ -176,6 +181,7 @@ class ServiceProvider extends BaseServiceProvider
         $narsil = $this->app->make(Narsil::class);
 
         $narsil
+            ->action(GenerateImageMetadata::class, Implementations\Actions\Mcp\GenerateImageMetadata::class)
             ->action(ReplicateRole::class, Implementations\Actions\Roles\ReplicateRole::class)
             ->action(SyncRolePermissions::class, Implementations\Actions\Roles\SyncRolePermissions::class)
             ->action(SyncUserPermissions::class, Implementations\Actions\Users\SyncUserPermissions::class)
@@ -197,6 +203,7 @@ class ServiceProvider extends BaseServiceProvider
             ->field(TextareaInputData::TYPE, TextareaInputData::class, icon: 'fa-solid-font')
             ->field(TextInputData::TYPE, TextInputData::class, icon: 'fa-solid-font')
             ->field(TimeInputData::TYPE, TimeInputData::class, icon: 'fa-regular-clock')
+            ->form(AiPromptForm::class, Implementations\Forms\AiPromptForm::class)
             ->form(AiProviderForm::class, Implementations\Forms\AiProviderForm::class)
             ->form(AssetForm::class, Implementations\Forms\AssetForm::class)
             ->form(ConfirmPasswordForm::class, Implementations\Forms\Fortify\ConfirmPasswordForm::class)
@@ -220,6 +227,7 @@ class ServiceProvider extends BaseServiceProvider
             ->menu(GuestMenu::class, Implementations\Menus\GuestMenu::class)
             ->menu(Home::class, Implementations\Menus\Home::class)
             ->menu(HomeSidebar::class, Implementations\Menus\HomeSidebar::class)
+            ->modelDefinition(AiPrompt::class, AiPromptDefinition::class)
             ->modelDefinition(AiProvider::class, AiProviderDefinition::class)
             ->modelDefinition(Asset::class, AssetDefinition::class)
             ->modelDefinition(Permission::class, PermissionDefinition::class)
@@ -227,6 +235,7 @@ class ServiceProvider extends BaseServiceProvider
             ->modelDefinition(Setting::class, SettingDefinition::class)
             ->modelDefinition(User::class, UserDefinition::class)
             ->relation(AssetInputData::TYPE)
+            ->request(AiPromptFormRequest::class, Implementations\Requests\AiPromptFormRequest::class)
             ->request(AiProviderFormRequest::class, Implementations\Requests\AiProviderFormRequest::class)
             ->request(AssetFormRequest::class, Implementations\Requests\AssetFormRequest::class)
             ->request(ConfirmPasswordRequest::class, Implementations\Requests\Fortify\ConfirmPasswordRequest::class)

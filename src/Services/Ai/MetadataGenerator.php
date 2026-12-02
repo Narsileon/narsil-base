@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Laravel\Ai\Ai;
 use Laravel\Ai\Files\Image;
 use Laravel\Ai\StructuredAnonymousAgent;
+use Narsil\Base\Models\AiPrompt;
 use Narsil\Base\Models\AiProvider;
 use Throwable;
 
@@ -41,20 +42,36 @@ final class MetadataGenerator
     }
 
     /**
-     * @param string $instructions
-     * @param string $prompt
+     * @param string $type
+     * @param string $language
      * @param array<string,int> $fields
+     * @param string $source
      * @param Image[] $attachments
      *
      * @return array<string,string>
      */
-    public function generate(string $instructions, string $prompt, array $fields, array $attachments = []): array
+    public function generate(string $type, string $language, array $fields, string $source = '', array $attachments = []): array
     {
         $settings = AiProvider::query()->where(AiProvider::IS_DEFAULT, true)->first();
 
         if (!$settings)
         {
             throw new DomainException('Set a default AI provider in Narsil before generating metadata.');
+        }
+
+        $template = AiPrompt::query()->where(AiPrompt::TYPE, $type)->first();
+
+        if (!$template)
+        {
+            throw new DomainException('The AI prompt for this type is unavailable.');
+        }
+
+        $prompt = Str::replace(':language', $language, $template->{AiPrompt::PROMPT});
+        $prompt .= "\n\nRequested output language: $language.";
+
+        if ($source !== '')
+        {
+            $prompt .= "\n\nPage source:\n" . $source;
         }
 
         try
@@ -66,7 +83,7 @@ final class MetadataGenerator
             ]);
 
             $response = new StructuredAnonymousAgent(
-                instructions: $instructions,
+                instructions: $template->{AiPrompt::INSTRUCTIONS},
                 messages: [],
                 schema: function (JsonSchema $schema) use ($fields): array
                 {

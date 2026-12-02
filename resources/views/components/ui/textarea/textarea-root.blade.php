@@ -4,6 +4,4 @@
 	    )->merge([
 	        'data-slot' => 'textarea-root',
 	    ]) }}
->
-    {{ $slot }}
-</textarea>
+>{{ $slot }}</textarea>

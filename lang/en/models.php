@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 #region USE
 
+use Narsil\Base\Models\AiPrompt;
 use Narsil\Base\Models\AiProvider;
 use Narsil\Base\Models\Policies\Permission;
 use Narsil\Base\Models\Policies\Role;
@@ -17,6 +18,7 @@ use Narsil\Base\Models\ValidationRule;
 #endregion
 
 return [
+    AiPrompt::TABLE => 'AI prompt|AI prompts',
     AiProvider::TABLE => 'AI provider|AI providers',
     Asset::TABLE => 'asset|assets',
     Permission::TABLE => 'permission|permissions',

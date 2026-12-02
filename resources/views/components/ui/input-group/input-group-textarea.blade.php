@@ -5,5 +5,5 @@
 	        'data-slot' => 'input-group-control',
 	    ]) }}
 >
-    {{ $slot }}
+	{{ $slot }}
 </textarea>

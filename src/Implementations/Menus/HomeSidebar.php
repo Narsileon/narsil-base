@@ -9,6 +9,7 @@ namespace Narsil\Base\Implementations\Menus;
 use Narsil\Base\Contracts\Menus\HomeSidebar as Contract;
 use Narsil\Base\Enums\AbilityEnum;
 use Narsil\Base\Implementations\Menu;
+use Narsil\Base\Models\AiPrompt;
 use Narsil\Base\Models\AiProvider;
 use Narsil\Base\Models\Policies\Permission;
 use Narsil\Base\Models\Policies\Role;
@@ -55,6 +56,15 @@ final class HomeSidebar extends Menu implements Contract
                 ->route('ai-providers.index')
                 ->permissions([
                     PermissionService::getName(AiProvider::TABLE, AbilityEnum::VIEW_ANY),
+                ])
+        )->add(
+            new MenuItem(DatabaseService::getUnqualifiedTableName(AiPrompt::TABLE))
+                ->group(trans('narsil::ui.ai'))
+                ->icon('fa-solid-message')
+                ->label(ModelService::getTableLabel(AiPrompt::TABLE))
+                ->route('ai-prompts.index')
+                ->permissions([
+                    PermissionService::getName(AiPrompt::TABLE, AbilityEnum::VIEW_ANY),
                 ])
         );
     }
